@@ -11,6 +11,7 @@ import { ConflictDialog } from '../../components/ConflictDialog'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { Loading } from '../../components/Loading'
 import { NotFoundNotice } from '../../components/NotFoundNotice'
+import { SaveStatus } from '../../components/SaveStatus'
 import ui from '../../components/ui.module.css'
 import { colorVar } from '../../lib/listStyle'
 import { ItemForm } from './ItemForm'
@@ -45,13 +46,9 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
   const { spaceId, listId, item } = detail
   const listPath = `/spaces/${spaceId}/lists/${listId}`
 
+  // Changes are saved automatically; "Fertig" only saves what is still pending and leaves edit mode.
   async function finishEditing() {
-    setError(null)
-    try {
-      if (await editor.saveIfDirty()) setEditing(false)
-    } catch (caught) {
-      setError(caught)
-    }
+    if (await editor.flush()) setEditing(false)
   }
 
   async function deleteItem() {
@@ -64,8 +61,13 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
   return (
     <main className={`${ui.page} ${styles.itemPage}`} style={{ '--list': colorVar(detail.listColor) } as CSSProperties}>
       <ItemTopBar detail={detail} editing={editing} onEdit={() => setEditing(true)} onDone={finishEditing} />
-      {editing && <div className={ui.editBanner}><i className="fa-solid fa-pen" aria-hidden="true" /> {t('item.editBanner')}</div>}
-      <ErrorMessage error={error} />
+      {editing && (
+        <div className={ui.editBanner}>
+          <i className="fa-solid fa-pen" aria-hidden="true" /> {t('item.editBanner')}
+          <SaveStatus status={editor.status} />
+        </div>
+      )}
+      <ErrorMessage error={error ?? editor.error} />
       {editing ? (
         <ItemForm item={item} draft={editor.draft} onChange={editor.update} onDelete={() => setConfirmDelete(true)}
           onToggleDone={() => editor.setDone(!item.done).then(() => setError(null), setError)} />
@@ -77,7 +79,7 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
           confirmLabel={t('common.delete')} onConfirm={deleteItem} onClose={() => setConfirmDelete(false)} />
       )}
       {editor.conflict && (
-        <ConflictDialog changedBy={changedBy} onKeepMine={() => editor.keepMine().then(() => setEditing(false), setError)}
+        <ConflictDialog changedBy={changedBy} onKeepMine={() => void editor.keepMine()}
           onTakeTheirs={editor.takeTheirs} onClose={editor.dismissConflict} />
       )}
     </main>

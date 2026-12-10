@@ -45,6 +45,8 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      // Saves triggered while the tab is being hidden or closed must still reach the server.
+      keepalive: method !== 'GET',
     })
   } catch {
     throw new ApiError(0, 'NETWORK_ERROR', null)

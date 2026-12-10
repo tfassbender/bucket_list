@@ -9,10 +9,15 @@ interface Versioned {
 }
 
 export interface Conflict<F> {
-  mine: F
   theirs: F
   theirsVersion: number
   changedBy: string
+}
+
+/** A successful save: the stored entity and the fields that were sent for it. */
+export interface Saved<E, F> {
+  entity: E
+  fields: F
 }
 
 interface Options<E extends Versioned, F> {
@@ -23,30 +28,31 @@ interface Options<E extends Versioned, F> {
 
 /**
  * Saves a draft with optimistic locking. On 409 it merges automatically when the user's changes and the
- * other person's changes touch different fields; otherwise it exposes a [Conflict] for the dialog.
+ * other person's changes touch different fields; otherwise it exposes a [Conflict] for the dialog and
+ * returns `null`.
  */
 export function useVersionedSave<E extends Versioned, F extends object>({ send, toFields }: Options<E, F>) {
   const [conflict, setConflict] = useState<Conflict<F> | null>(null)
 
-  async function save(base: F, draft: F, baseVersion: number): Promise<E | null> {
+  async function save(base: F, draft: F, baseVersion: number): Promise<Saved<E, F> | null> {
     try {
-      return await send(draft, baseVersion)
+      return { entity: await send(draft, baseVersion), fields: draft }
     } catch (error) {
       const current = conflictCurrent<E>(error)
       if (!current) throw error
       const theirs = toFields(current)
       const { merged, conflicts } = mergeChanges(base, draft, theirs)
-      if (conflicts.length === 0) return send(merged, current.version)
-      setConflict({ mine: draft, theirs, theirsVersion: current.version, changedBy: current.updatedBy })
+      if (conflicts.length === 0) return { entity: await send(merged, current.version), fields: merged }
+      setConflict({ theirs, theirsVersion: current.version, changedBy: current.updatedBy })
       return null
     }
   }
 
-  /** "Keep mine": overwrite with the user's draft on top of the newer version. */
-  async function keepMine(): Promise<E | null> {
+  /** "Keep mine": overwrite with the user's current draft on top of the newer version. */
+  async function keepMine(draft: F): Promise<Saved<E, F> | null> {
     if (!conflict) return null
     setConflict(null)
-    return send(conflict.mine, conflict.theirsVersion)
+    return { entity: await send(draft, conflict.theirsVersion), fields: draft }
   }
 
   return { save, conflict, keepMine, dismissConflict: () => setConflict(null) }

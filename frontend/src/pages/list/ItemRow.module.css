@@ -11,8 +11,20 @@
   touch-action: manipulation;
 }
 
-a.item:hover {
+.item:has(.link:hover) {
   border-color: var(--text-faint);
+}
+
+/* The tappable area that opens the item page: everything right of the check button. */
+.link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: stretch;
+  color: inherit;
+  text-decoration: none;
 }
 
 .dragging {
@@ -40,7 +52,7 @@ a.item:hover {
   color: var(--list);
 }
 
-/* Status circle: shows the state in read-only mode, toggles it in edit mode. */
+/* Status circle: toggles the done state. */
 .check {
   flex: none;
   width: var(--size-check);

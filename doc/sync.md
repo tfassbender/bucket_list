@@ -29,6 +29,11 @@ refetch must not replace an edit form that has unsaved input. Forms keep their o
 take server data when they're not dirty. If the item changed on the server meanwhile, the save that
 follows runs into the version check below.
 
+**Autosave (Decided):** edit forms (list fields, item fields) save themselves about 0.8 s after the user
+stops typing; "Fertig" only saves what is still pending and leaves edit mode. Saves never overlap; text
+typed while a save is running is kept and saved next. Autosave waits while the title is empty, and
+pauses while a conflict dialog is open.
+
 **Before the tab is hidden**, pending debounced saves are sent at once (`visibilitychange` → `hidden`,
 `fetch` with `keepalive`), because mobile browsers may freeze a hidden tab before the timer fires. This
 is the same `debouncedSave.flush()` idea as in `todo_organizer_2`.

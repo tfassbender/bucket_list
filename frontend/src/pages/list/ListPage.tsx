@@ -9,6 +9,7 @@ import type { ListDetail } from '../../api/types'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { Loading } from '../../components/Loading'
 import { NotFoundNotice } from '../../components/NotFoundNotice'
+import { SaveStatus } from '../../components/SaveStatus'
 import ui from '../../components/ui.module.css'
 import { colorVar } from '../../lib/listStyle'
 import { ListBody } from './ListBody'
@@ -30,17 +31,12 @@ export function ListPage() {
 function ListView({ detail }: { detail: ListDetail }) {
   const { t } = useTranslation()
   const [editing, setEditing] = useState(false)
-  const [saveError, setSaveError] = useState<unknown>(null)
   const settings = useListSettings(detail)
   const style = { '--list': colorVar(editing ? settings.draft.color : detail.list.color) } as CSSProperties
 
+  // Changes are saved automatically; "Fertig" only saves what is still pending and leaves edit mode.
   async function finishEditing() {
-    setSaveError(null)
-    try {
-      if (await settings.saveIfDirty()) setEditing(false)
-    } catch (error) {
-      setSaveError(error)
-    }
+    if (await settings.flush()) setEditing(false)
   }
 
   return (
@@ -49,9 +45,10 @@ function ListView({ detail }: { detail: ListDetail }) {
       {editing && (
         <div className={ui.editBanner}>
           <i className="fa-solid fa-pen" aria-hidden="true" /> {t('list.editBanner')}
+          <SaveStatus status={settings.status} />
         </div>
       )}
-      <ErrorMessage error={saveError} />
+      <ErrorMessage error={settings.error} />
       {editing ? <ListSettingsPanel detail={detail} settings={settings} /> : <ListHeader detail={detail} />}
       <ListBody detail={detail} editing={editing} />
     </main>

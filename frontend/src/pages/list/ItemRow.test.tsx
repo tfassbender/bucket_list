@@ -12,11 +12,14 @@ const item: Item = {
 }
 
 describe('ItemRow', () => {
-  it('is a plain link in read-only mode', () => {
-    renderWithProviders(<ItemRow item={item} href="/x" editing={false} onToggleDone={vi.fn()} onDelete={vi.fn()} />)
-    expect(screen.getByTestId('item-row')).toHaveAttribute('href', '/x')
-    expect(screen.queryByTestId('item-checkbox')).not.toBeInTheDocument()
+  it('links to the item and allows checking off in read-only mode, but not deleting', async () => {
+    const onToggleDone = vi.fn()
+    renderWithProviders(<ItemRow item={item} href="/x" editing={false} onToggleDone={onToggleDone} onDelete={vi.fn()} />)
+    expect(screen.getByTestId('item-link-row')).toHaveAttribute('href', '/x')
+    expect(screen.queryByTestId('item-delete')).not.toBeInTheDocument()
     expect(screen.getByText('Natur')).toBeInTheDocument()
+    await userEvent.click(screen.getByTestId('item-checkbox'))
+    expect(onToggleDone).toHaveBeenCalledOnce()
   })
 
   it('offers check-off and delete in edit mode', async () => {

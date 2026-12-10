@@ -4,8 +4,7 @@ import { queryKeys } from '../../api/queryKeys'
 import { itemsApi } from '../../api/spaces'
 import type { Item, ItemDetail, ItemFields } from '../../api/types'
 import { emptyToNull } from '../../lib/format'
-import { useDraft } from '../../sync/useDraft'
-import { useVersionedSave } from '../../sync/useVersionedSave'
+import { useAutoSavedDraft } from '../../sync/useAutoSavedDraft'
 
 /** The form keeps optional text fields as "" so inputs stay controlled; they are sent as null. */
 export interface ItemDraft {
@@ -39,45 +38,34 @@ export function toItemFields(draft: ItemDraft): ItemFields {
   }
 }
 
-/** Draft + versioned save of an item (doc/sync.md); updates the cached item page after saving. */
+/** The item's fields as a draft that saves itself (doc/sync.md); keeps the cached item page up to date. */
 export function useItemEditor(detail: ItemDetail) {
   const queryClient = useQueryClient()
   const { spaceId, listId, item } = detail
   const key = queryKeys.item(spaceId, listId, item.id)
-  const serverDraft = useMemo(() => toItemDraft(item), [item])
-  const draft = useDraft(serverDraft, item.version)
+  const serverFields = useMemo(() => toItemDraft(item), [item])
 
   const storeItem = (saved: Item) => {
     queryClient.setQueryData<ItemDetail>(key, (current) => (current ? { ...current, item: saved } : current))
+    // The list page shows the item too; refetch it when it is opened next.
+    void queryClient.invalidateQueries({ queryKey: queryKeys.list(spaceId, listId) })
   }
 
-  const versioned = useVersionedSave<Item, ItemDraft>({
+  const editor = useAutoSavedDraft<Item, ItemDraft>({
+    serverFields,
+    serverVersion: item.version,
     toFields: toItemDraft,
+    canSave: (fields) => fields.title.trim() !== '',
     send: async (fields, baseVersion) => {
       const saved = await itemsApi.update(spaceId, listId, item.id, baseVersion, toItemFields(fields))
       storeItem(saved)
-      draft.reset(toItemDraft(saved), saved.version)
       return saved
     },
   })
-
-  async function saveIfDirty(): Promise<boolean> {
-    if (!draft.dirty) return true
-    return (await versioned.save(draft.base, draft.draft, draft.baseVersion)) !== null
-  }
 
   async function setDone(done: boolean): Promise<void> {
     storeItem(await itemsApi.setDone(spaceId, listId, item.id, done))
   }
 
-  function takeTheirs() {
-    const conflict = versioned.conflict
-    if (!conflict) return
-    draft.reset(conflict.theirs, conflict.theirsVersion)
-    versioned.dismissConflict()
-    void queryClient.invalidateQueries({ queryKey: key })
-  }
-
-  return { ...draft, saveIfDirty, setDone, takeTheirs, conflict: versioned.conflict, keepMine: versioned.keepMine,
-    dismissConflict: versioned.dismissConflict }
+  return { ...editor, setDone }
 }

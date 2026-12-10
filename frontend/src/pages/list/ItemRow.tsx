@@ -22,24 +22,16 @@ interface ItemRowProps {
   drag?: DragProps
 }
 
-/** Read-only: the whole row links to the item page. Edit mode: handle, check button, title link, delete. */
+/**
+ * Read-only: check button and a link to the item page. Checking off is allowed outside edit mode because
+ * it is the most frequent action on the phone. Edit mode adds the drag handle and delete.
+ */
 export function ItemRow({ item, href, editing, onToggleDone, onDelete, drag }: ItemRowProps) {
   const { t } = useTranslation()
   const className = [styles.item, item.done && styles.done, drag?.dragging && styles.dragging].filter(Boolean).join(' ')
-  if (!editing) {
-    return (
-      <Link className={className} to={href} data-testid="item-row" data-item-id={item.id}>
-        <span className={styles.check} role="img" aria-label={t(item.done ? 'item.statusDone' : 'item.statusOpen')}>
-          <Icon name="check" />
-        </span>
-        <ItemBody item={item} />
-        <Icon name="chevron-right" className={styles.chevron} />
-      </Link>
-    )
-  }
   return (
     <div className={className} data-testid="item-row" data-item-id={item.id}>
-      {drag && (
+      {editing && drag && (
         <button type="button" ref={drag.handleRef} className={styles.handle} {...drag.handleProps}
           aria-label={t('item.dragHandle', { title: item.title })} data-testid="item-drag-handle">
           <Icon name="grip-vertical" />
@@ -49,16 +41,21 @@ export function ItemRow({ item, href, editing, onToggleDone, onDelete, drag }: I
         aria-label={t(item.done ? 'item.markOpen' : 'item.markDone', { title: item.title })} data-testid="item-checkbox">
         <Icon name="check" />
       </button>
-      <Link className={styles.body} to={href}><ItemBody item={item} inner /></Link>
-      <button type="button" className={styles.delete} onClick={onDelete}
-        aria-label={t('item.delete', { title: item.title })} data-testid="item-delete">
-        <Icon name="fa-regular fa-trash-can" />
-      </button>
+      <Link className={styles.link} to={href} data-testid="item-link-row">
+        <ItemBody item={item} />
+        {!editing && <Icon name="chevron-right" className={styles.chevron} />}
+      </Link>
+      {editing && (
+        <button type="button" className={styles.delete} onClick={onDelete}
+          aria-label={t('item.delete', { title: item.title })} data-testid="item-delete">
+          <Icon name="fa-regular fa-trash-can" />
+        </button>
+      )}
     </div>
   )
 }
 
-function ItemBody({ item, inner = false }: { item: Item; inner?: boolean }) {
+function ItemBody({ item }: { item: Item }) {
   const content = (
     <>
       <span className={styles.title} data-testid="item-title">{item.title}</span>
@@ -71,5 +68,5 @@ function ItemBody({ item, inner = false }: { item: Item; inner?: boolean }) {
       )}
     </>
   )
-  return inner ? content : <span className={styles.body}>{content}</span>
+  return <span className={styles.body}>{content}</span>
 }

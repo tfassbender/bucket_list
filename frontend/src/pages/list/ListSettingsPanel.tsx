@@ -7,7 +7,6 @@ import { listsApi } from '../../api/spaces'
 import type { ListDetail } from '../../api/types'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ConflictDialog } from '../../components/ConflictDialog'
-import { ErrorMessage } from '../../components/ErrorMessage'
 import { Icon } from '../../components/Icon'
 import { ListFieldsEditor } from '../../components/ListFieldsEditor'
 import ui from '../../components/ui.module.css'
@@ -29,7 +28,6 @@ export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) 
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [dialog, setDialog] = useState<OpenDialog>(null)
-  const [error, setError] = useState<unknown>(null)
   const { spaceId, list } = detail
 
   function onMoved(moved: ListDetail) {
@@ -48,7 +46,6 @@ export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) 
   return (
     <section className={ui.panel}>
       <ListFieldsEditor value={settings.draft} onChange={settings.update} />
-      <ErrorMessage error={error} />
       <div className={styles.listActions}>
         <button type="button" className={ui.button} onClick={() => setDialog('move')} data-testid="list-move">
           <Icon name="right-left" /> {t('list.move')}
@@ -65,7 +62,7 @@ export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) 
           confirmLabel={t('common.delete')} onConfirm={deleteList} onClose={() => setDialog(null)} />
       )}
       {settings.conflict && (
-        <ConflictDialog changedBy={changedBy} onKeepMine={() => settings.keepMine().catch(setError)}
+        <ConflictDialog changedBy={changedBy} onKeepMine={() => void settings.keepMine()}
           onTakeTheirs={settings.takeTheirs} onClose={settings.dismissConflict} />
       )}
     </section>

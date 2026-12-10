@@ -120,6 +120,14 @@
   font-weight: 600;
 }
 
+/* Autosave state, pushed to the right end of the edit banner. */
+.saveStatus {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 .panel {
   padding: var(--space-4);
   background: var(--bg-elevated);

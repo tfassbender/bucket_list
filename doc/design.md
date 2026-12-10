@@ -60,7 +60,8 @@ shown in the mockups come later.
 3. **List view** (mockup `mockup/list.html`): a compact list of items showing only the status, title,
    tags and the first image (if any). It has a tag filter and a collapsible "done" section. Tapping an
    item opens the item page.
-   - **Read-only is the default.** Nothing can be changed: no adding, checking off, reordering or deleting.
+   - **Read-only is the default.** The only change possible is **checking items off** (the most frequent
+     action on the phone); no adding, reordering or deleting.
    - **Edit mode** (pen button, closed with "Fertig"): quick-add, check off, drag-and-drop reordering
      (also on touch), delete, and editing the list's name, description, icon and color.
 4. **Item page** (mockup `mockup/item.html`): all details of one item: the first image large, title,

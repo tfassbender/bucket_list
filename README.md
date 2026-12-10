@@ -16,6 +16,25 @@ cd frontend && npm test            # frontend tests
 ./gradlew :e2e:e2eTest             # e2e tests (both servers running)
 ```
 
+## Production configuration
+
+`./gradlew :backend:quarkusBuild` builds `backend/build/quarkus-app/quarkus-run.jar`, which also serves the
+SPA. Everything environment-specific is configurable; put the overrides into `config/application.properties`
+next to the working directory of the JAR (gitignored as `backend/config/application.properties`), or pass
+them as environment variables / `-D` system properties.
+
+| Property | Purpose |
+|---|---|
+| `bucketlist.data.dir` | Directory for `users/` and `spaces/` (default `data`) |
+| `smallrye.jwt.sign.key.location`, `smallrye.jwt.verify.key.location` | Your own HS256 JWK; the committed `jwt-dev-secret.jwk` is for development only |
+| `bucketlist.auth.jwt.expiration-hours` | Token lifetime (default 8760 = 365 days) |
+| `quarkus.mailer.from`, `quarkus.mailer.host`, `quarkus.mailer.port`, `quarkus.mailer.username`, `quarkus.mailer.password`, `quarkus.mailer.tls` / `quarkus.mailer.start-tls` | SMTP for verification and password-reset emails |
+| `bucketlist.auth.email-verification.link-base-url` | Public URL of the `/verify-email` page used in emails |
+| `bucketlist.auth.password-reset.link-base-url` | Public URL of the `/reset-password` page used in emails |
+| `bucketlist.auth.email-disabled` | `true` skips email verification (default `false` in production) |
+| `bucketlist.invites.ttl-days` | How long invite links stay valid (default 7) |
+| `quarkus.http.port` | HTTP port (default 4721) |
+
 ## Tech stack
 
 - **Backend:** Quarkus + Kotlin, Gradle (Kotlin DSL)
