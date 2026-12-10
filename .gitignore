@@ -1,0 +1,43 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+out/
+
+# Claude Code local configuration
+.claude/*.local.json
+
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+
+# Backend
+backend/.quarkus/
+# Local config override with production secrets
+backend/config/application.properties
+# Built SPA copied into the backend
+backend/src/main/resources/META-INF/resources/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Runtime data (users, spaces)
+data/
+
+# Playwright
+playwright_screenshots/
+.playwright-mcp/
+test-results/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
+nul
+.env
+.env.local
+
+# Keep the Gradle wrapper jar
+!gradle/wrapper/gradle-wrapper.jar
