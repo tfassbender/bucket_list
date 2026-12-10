@@ -118,23 +118,19 @@ There's no strong argument for Svelte here, so **React** it is.
 
 ### Libraries
 
-Decided:
+Decided (chosen from the candidates when milestone 1 was implemented):
 
-| Concern | Choice |
-|---|---|
-| Build | Vite + TypeScript |
-| Routing | React Router |
-
-**Candidates, to be decided later** when the feature that needs them is built:
-
-| Concern | Candidate | Notes |
+| Concern | Choice | Notes |
 |---|---|---|
-| Server state | TanStack Query | Caching, `refetchOnWindowFocus`/reconnect built in, mutations with rollback. This would cover most of [sync.md](sync.md). The alternative is plain `fetch` plus a small hook. |
-| Reordering | dnd-kit (`@dnd-kit/sortable`) | Works with touch and keyboard. |
-| i18n | react-i18next | JSON translation files `locales/de.json` (reference) and `locales/en.json`, the same family as `../avalon`. Alternative: Paraglide JS (type-safe, used in `../mr_right_puzzle`, but its compile step loads a plugin from a CDN). |
-| Icons | Font Awesome Free | No emoji as icons. |
-| PWA | vite-plugin-pwa | Optional; makes the app installable on the home screen. |
+| Build | Vite + TypeScript | |
+| Routing | React Router | |
+| Server state | TanStack Query | Refetch on mount, window focus and reconnect covers most of [sync.md](sync.md); `pageshow` is added by hand. |
+| Reordering | dnd-kit (`@dnd-kit/sortable`) | Touch and keyboard sensors. |
+| i18n | react-i18next | `src/locales/de.json` (reference) and `src/locales/en.json`; a test keeps the keys in sync. |
+| Icons | Font Awesome Free (solid) | No emoji as icons. |
 | Tests | Vitest + Testing Library | |
+
+Still a candidate: **vite-plugin-pwa** (installable app), not in milestone 1.
 
 ### Styling (Decided: plain CSS)
 

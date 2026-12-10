@@ -1,0 +1,204 @@
+/* Shared building blocks used by several pages: page frame, top bar, buttons, form fields, panels. */
+
+.page {
+  max-width: var(--size-page);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.topbarActions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.iconButton {
+  flex: none;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: 50%;
+  border: var(--size-line) solid var(--border);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0;
+}
+
+.doneButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-touch);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--c-amber);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.backPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: var(--size-touch);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--size-line) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.backPillText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--size-line) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary {
+  composes: button;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--c-violet), var(--c-pink));
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.danger {
+  composes: button;
+  border-color: color-mix(in srgb, var(--c-coral) 45%, var(--border));
+  background: transparent;
+  color: var(--c-coral);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-sky);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.editBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--c-amber) 14%, transparent);
+  color: var(--c-amber);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.panel {
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: var(--size-line) solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fieldLabel {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+  border: var(--size-line) solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: 0;
+}
+
+.input:focus {
+  border-color: var(--accent, var(--c-violet));
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: calc(var(--space-6) * 3);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.section {
+  margin-top: var(--space-5);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.tag {
+  padding: calc(var(--space-1) / 2) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tag, var(--c-violet)) 16%, transparent);
+  color: var(--tag, var(--c-violet));
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: var(--space-6);
+  }
+}

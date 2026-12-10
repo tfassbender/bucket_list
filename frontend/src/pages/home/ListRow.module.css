@@ -1,0 +1,76 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-elevated);
+  border: var(--size-line) solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.row:hover {
+  border-color: color-mix(in srgb, var(--c) 55%, var(--border));
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-tile);
+  height: var(--size-icon-tile);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: var(--on-accent);
+  font-size: var(--font-lg);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-weight: 700;
+}
+
+.description {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  flex: none;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--c);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--font-sm);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: var(--size-progress-thin);
+  width: var(--p);
+  background: var(--c);
+}
+
+@media (min-width: 768px) {
+  .row {
+    padding: var(--space-3) var(--space-4);
+  }
+}

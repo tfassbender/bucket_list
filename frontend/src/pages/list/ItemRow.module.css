@@ -1,0 +1,122 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-elevated);
+  border: var(--size-line) solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+a.item:hover {
+  border-color: var(--text-faint);
+}
+
+.dragging {
+  position: relative;
+  z-index: 2;
+  border-color: var(--list);
+  box-shadow: var(--shadow-drag), 0 0 0 var(--size-line) var(--list);
+}
+
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-check);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragging .handle {
+  color: var(--list);
+}
+
+/* Status circle: shows the state in read-only mode, toggles it in edit mode. */
+.check {
+  flex: none;
+  width: var(--size-check);
+  height: var(--size-check);
+  border-radius: 50%;
+  border: var(--size-line-thick) solid var(--text-faint);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  font-size: var(--font-xs);
+}
+
+button.check {
+  border-color: var(--text-muted);
+}
+
+.done .check {
+  background: var(--c-mint);
+  border-color: var(--c-mint);
+  color: var(--on-accent);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.title {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.done {
+  background: transparent;
+}
+
+.done .title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--font-sm);
+}
+
+.delete {
+  flex: none;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-coral);
+}
+
+.delete:hover {
+  background: color-mix(in srgb, var(--c-coral) 14%, transparent);
+}
+
+@media (min-width: 768px) {
+  .item {
+    padding: var(--space-3) var(--space-4);
+  }
+}

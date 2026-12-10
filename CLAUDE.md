@@ -8,8 +8,8 @@ A small web app for maintaining bucket lists, built so that the owner and their 
 others later) can work on lists together. Accounts are isolated by default; content is only visible to
 members of the **space** it belongs to (see `doc/accounts_and_sharing.md`).
 
-**Status: planning.** No code yet. The repo currently contains only `README.md` and the decision docs
-in `doc/`.
+**Status: milestone 1 (web app) in progress.** Backend, frontend and e2e modules are scaffolded; the
+REST contract is `doc/api.md`.
 
 ## Documentation (`doc/`)
 
@@ -22,6 +22,8 @@ changes. Each decision is marked **Decided**, **Proposed** or **Open**.
   invite links, membership check).
 - `doc/sync.md`: refetching data when a page is entered, and optimistic locking with per-item/per-list
   version numbers (409 on conflict).
+- `doc/api.md`: the REST contract (endpoints, DTOs, error codes, limits) shared by the SPA and the
+  later Android app. Keep it in sync with the `rest` package.
 - `doc/milestones.md`: milestones and the agreed feature scope of milestone 1.
 - `doc/design.md`: domain model, screens, UX principles, image storage and REST API sketch (draft).
 - `doc/ideas.md`: loose feature ideas (item/list details, reordering, images, …). These are **not
@@ -92,8 +94,18 @@ Next to this repo in `D:\intelliJ_workspace\` are related projects. Never modify
 
 ## Build, run & test commands
 
-Not set up yet. Once the project is scaffolded, document the commands here (expected:
-`./gradlew :backend:quarkusDev`, `cd frontend && npm run dev`, `./gradlew :backend:test`, `npm test`).
+| Task | Command |
+|---|---|
+| Backend dev server (port 4721, email disabled) | `./gradlew :backend:quarkusDev` |
+| Frontend dev server (port 5175, proxies `/api`) | `cd frontend && npm run dev` (or `./gradlew :frontend:npmDev`) |
+| Backend tests (unit, REST, ArchUnit) | `./gradlew :backend:test` |
+| Frontend tests (Vitest) | `cd frontend && npm test` |
+| Frontend type check + build | `cd frontend && npm run build` |
+| E2E tests (both dev servers running) | `./gradlew :e2e:e2eTest` (once: `./gradlew :e2e:installBrowsers`) |
+| Start both dev servers in new windows | `./gradlew :e2e:startE2eServers` |
+| Production JAR incl. SPA | `./gradlew :backend:quarkusBuild` |
+
+Dev data lives in `backend/data/` (gitignored); test data in `backend/build/test-data/`.
 
 ## Working conventions
 

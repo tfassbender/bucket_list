@@ -1,0 +1,46 @@
+/* A bottom sheet on phones, a centered card on desktop. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--backdrop);
+}
+
+.dialog {
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: var(--bg-elevated);
+  border-top: var(--size-line) solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+
+.body {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+  }
+
+  .dialog {
+    max-width: var(--size-dialog);
+    border: var(--size-line) solid var(--border);
+    border-radius: var(--radius-md);
+  }
+}

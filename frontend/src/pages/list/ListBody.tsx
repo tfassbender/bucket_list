@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
+import type { Item, ListDetail } from '../../api/types'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
+import { ErrorMessage } from '../../components/ErrorMessage'
+import { Icon } from '../../components/Icon'
+import { ProgressBar } from '../../components/ProgressBar'
+import { ItemRow, type DragProps } from './ItemRow'
+import { QuickAdd } from './QuickAdd'
+import { SortableItemList } from './SortableItemList'
+import { TagFilter } from './TagFilter'
+import { useItemActions } from './useItemActions'
+import listStyles from './ItemList.module.css'
+import styles from './ListPage.module.css'
+
+/** Progress, quick add, tag filter, the open items and the collapsible done section. */
+export function ListBody({ detail, editing }: { detail: ListDetail; editing: boolean }) {
+  const { t } = useTranslation()
+  const { spaceId, list } = detail
+  const actions = useItemActions(spaceId, list.id)
+  const [tag, setTag] = useState<string | null>(null)
+  const [showDone, setShowDone] = useState(false)
+  const [toDelete, setToDelete] = useState<Item | null>(null)
+  const [error, setError] = useState<unknown>(null)
+
+  const visible = tag ? list.items.filter((item) => item.tags.includes(tag)) : list.items
+  const open = visible.filter((item) => !item.done)
+  const done = visible.filter((item) => item.done)
+  const report = (promise: Promise<void>) => promise.then(() => setError(null), setError)
+
+  const renderItem = (item: Item, drag?: DragProps) => (
+    <ItemRow item={item} href={`/spaces/${spaceId}/lists/${list.id}/items/${item.id}`} editing={editing} drag={drag}
+      onToggleDone={() => report(actions.setDone(item, !item.done))} onDelete={() => setToDelete(item)} />
+  )
+  // Reordering a filtered view would be ambiguous, so drag handles only appear on the unfiltered list.
+  const sortable = editing && tag === null
+
+  return (
+    <>
+      <div className={styles.progress}>
+        <ProgressBar done={list.doneCount} total={list.itemCount} fill="var(--list)" />
+        <span className={styles.progressLabel} data-testid="list-progress">
+          <Trans i18nKey="list.progressLabel" values={{ done: list.doneCount, total: list.itemCount }}
+            components={{ b: <b /> }} />
+        </span>
+      </div>
+      {editing && <QuickAdd onAdd={actions.add} />}
+      <ErrorMessage error={error} />
+      <TagFilter items={list.items} selected={tag} onSelect={setTag} />
+      {list.items.length === 0 && <p className={styles.empty}>{t(editing ? 'list.emptyEditing' : 'list.empty')}</p>}
+      {sortable ? (
+        <SortableItemList items={open} renderItem={renderItem}
+          onMove={(itemId, afterItemId) => report(actions.move(itemId, afterItemId))} />
+      ) : (
+        <ul className={listStyles.items}>{open.map((item) => <li key={item.id}>{renderItem(item)}</li>)}</ul>
+      )}
+      {done.length > 0 && (
+        <>
+          <button type="button" className={styles.doneToggle} aria-expanded={showDone}
+            onClick={() => setShowDone(!showDone)} data-testid="done-section-toggle">
+            <Icon name="chevron-down" className={styles.toggleIcon} /> {t('list.doneSection', { count: done.length })}
+          </button>
+          {showDone && <ul className={listStyles.items}>{done.map((item) => <li key={item.id}>{renderItem(item)}</li>)}</ul>}
+        </>
+      )}
+      {toDelete && (
+        <ConfirmDialog title={t('item.deleteTitle')} message={t('item.deleteMessage', { title: toDelete.title })}
+          confirmLabel={t('common.delete')} onConfirm={() => actions.remove(toDelete.id)} onClose={() => setToDelete(null)} />
+      )}
+    </>
+  )
+}

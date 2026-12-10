@@ -1,0 +1,47 @@
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-icon-tile), 1fr));
+  gap: var(--space-2);
+}
+
+.iconChoice {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  border: var(--size-line) solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-lg);
+}
+
+.iconChoice:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.iconChoice[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: var(--size-swatch);
+  height: var(--size-swatch);
+  border-radius: 50%;
+  border: calc(var(--size-line) * 3) solid var(--bg-elevated);
+  background: var(--swatch);
+  box-shadow: 0 0 0 var(--size-line) var(--border);
+  padding: 0;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--size-line-thick) var(--text);
+}

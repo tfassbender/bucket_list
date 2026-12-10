@@ -1,0 +1,88 @@
+/*
+ * Design tokens. Component styles use only these custom properties (no raw colors or pixel spacing).
+ * The dark theme from the mockups is the default; a light variant follows the system setting.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #0f1020;
+  --bg-elevated: #181a2e;
+  --bg-elevated-2: #212440;
+  --border: #2c3054;
+  --text: #f2f3ff;
+  --text-muted: #9a9cc4;
+  --text-faint: #6b6e99;
+  --on-accent: #0f1020;
+  --backdrop: rgba(5, 6, 15, 0.6);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-drag: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --c-coral: #ff6b6b;
+  --c-amber: #ffc94d;
+  --c-mint: #3ee0b0;
+  --c-sky: #4cc9f0;
+  --c-violet: #a78bfa;
+  --c-pink: #f472b6;
+  --c-lime: #a3e635;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --size-line: 1px;
+  --size-line-thick: 2px;
+  --size-progress: 8px;
+  --size-progress-thin: 3px;
+  --size-avatar-sm: 26px;
+  --size-avatar: 36px;
+  --size-touch: 40px;
+  --size-icon-tile: 44px;
+  --size-icon-tile-lg: 56px;
+  --size-check: 28px;
+  --size-swatch: 32px;
+  --size-grip: 40px;
+  --size-page: 720px;
+  --size-dialog: 440px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --font-xs: 0.75rem;
+  --font-sm: 0.8125rem;
+  --font-md: 0.9375rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.625rem;
+  --font-xxl: 2rem;
+
+  --breakpoint-desktop: 768px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f6f6fb;
+    --bg-elevated: #ffffff;
+    --bg-elevated-2: #ececf6;
+    --border: #d9d9ea;
+    --text: #1a1b2e;
+    --text-muted: #55587a;
+    --text-faint: #8a8cab;
+    --on-accent: #1a1b2e;
+    --backdrop: rgba(20, 20, 40, 0.35);
+    --shadow-lg: 0 16px 48px rgba(20, 20, 40, 0.18);
+    --shadow-drag: 0 12px 32px rgba(20, 20, 40, 0.2);
+
+    --c-coral: #e5484d;
+    --c-amber: #d99a00;
+    --c-mint: #12a37a;
+    --c-sky: #0e8fc2;
+    --c-violet: #7c5ce6;
+    --c-pink: #d6408f;
+    --c-lime: #5f9e0a;
+  }
+}

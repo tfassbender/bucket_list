@@ -1,0 +1,16 @@
+.bar {
+  flex: 1;
+  height: var(--size-progress);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated-2);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: var(--progress);
+  border-radius: inherit;
+  background: var(--fill, linear-gradient(90deg, var(--c-mint), var(--c-sky), var(--c-violet)));
+  transition: width 0.3s;
+}

@@ -1,0 +1,20 @@
+.title {
+  margin: 0;
+  font-size: var(--font-xl);
+}
+
+.email {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.logoutActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

@@ -9,6 +9,7 @@ repositories {
 dependencies {
     testImplementation("com.microsoft.playwright:playwright:1.50.0")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.4")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.4")
     // Gradle 9 no longer puts the JUnit Platform launcher on the test runtime classpath implicitly.
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")

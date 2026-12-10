@@ -1,0 +1,34 @@
+.avatar {
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-weight: 700;
+  font-size: var(--font-sm);
+  color: var(--on-accent);
+  background: var(--person, var(--c-sky));
+  border: var(--size-line-thick) solid var(--bg);
+  text-decoration: none;
+}
+
+.stack {
+  display: flex;
+}
+
+.stack .avatar {
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  font-size: var(--font-xs);
+  border-color: var(--bg-elevated);
+}
+
+.stack .avatar + .avatar {
+  margin-left: calc(var(--space-2) * -1);
+}
+
+.more {
+  background: var(--bg-elevated-2);
+  color: var(--text-muted);
+}

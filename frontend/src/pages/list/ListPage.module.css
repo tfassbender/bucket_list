@@ -1,0 +1,110 @@
+.listPage {
+  --list: var(--c-sky);
+  --accent: var(--list);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-tile-lg);
+  height: var(--size-icon-tile-lg);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: var(--font-xl);
+  background: var(--list);
+  color: var(--on-accent);
+  box-shadow: 0 var(--space-2) var(--space-5) color-mix(in srgb, var(--list) 35%, transparent);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-xl);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.spaceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+
+.progressLabel {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.progressLabel b {
+  color: var(--list);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.doneToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-5) 0 var(--space-3);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.doneToggle::after {
+  content: "";
+  flex: 1;
+  height: var(--size-line);
+  background: var(--border);
+}
+
+.toggleIcon {
+  transition: transform 0.15s;
+}
+
+.doneToggle[aria-expanded="false"] .toggleIcon {
+  transform: rotate(-90deg);
+}
+
+.listActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--font-xxl);
+  }
+}

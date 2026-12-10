@@ -1,0 +1,20 @@
+.card {
+  align-items: center;
+  text-align: center;
+  margin-top: var(--space-6);
+}
+
+.icon {
+  font-size: var(--font-xxl);
+  color: var(--c-violet);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-xl);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-muted);
+}
