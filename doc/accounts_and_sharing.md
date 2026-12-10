@@ -79,8 +79,19 @@ with a hexagonal layout. Take the code over and adapt it (package names, config 
   can delete the space or remove members, or a read-only `VIEWER` role) can be added later without a
   migration.
 
+### Leaving a space (Decided)
+
+- Any member can leave a **shared** space. The personal space can't be left.
+- If the **owner** leaves, they **transfer ownership**: the leave dialog asks them to pick one of the
+  remaining members as the new owner, and both happen in one request.
+- If the leaving user is the **last member**, the space and all its lists are deleted (after a
+  confirmation dialog).
+
+### Deleting (Decided)
+
+Deleting a list, an item or a space (by leaving it as the last member) asks for **confirmation** in a
+dialog. There is no trash and no undo.
+
 ### Open questions
 
-- Can a member leave a shared space, and what happens to the space if the owner leaves?
-- Should deleting items need confirmation, or have a trash/undo instead?
 - Is there a cap on how many members a space can have?

@@ -27,7 +27,7 @@ BucketList  { id, title, description?, version,
               images: [ ImageRef ] }
 
 Item        { id, title, notes?, done: Boolean, doneAt?, doneBy?,
-              tags: [String], targetDate?, version,
+              tags: [String], targetDate?, link?, location?, version,
               createdBy, createdAt, updatedBy, updatedAt,
               images: [ ImageRef ] }
 
@@ -42,6 +42,9 @@ optimistic locking (see [sync.md](sync.md)). Ids are UUID strings, typed in Kotl
 Ideas for later (images, comments, activity feed, …) are listed in [ideas.md](ideas.md).
 
 ## Screens (first version)
+
+What is in milestone 1 is defined in [milestones.md](milestones.md); images and recent activity
+shown in the mockups come later.
 
 1. **Login / register** (plus verify email and reset password).
 2. **Home** (mockup `mockup/home.html`): shows one space at a time.
@@ -105,7 +108,7 @@ GET    /api/spaces/{spaceId}                     space incl. lists (+ items)
 PATCH  /api/spaces/{spaceId}                     rename
 POST   /api/spaces/{spaceId}/invites             create invite → returns link
 POST   /api/invites/{token}/accept               join a space
-DELETE /api/spaces/{spaceId}/members/me          leave
+POST   /api/spaces/{spaceId}/leave               { newOwnerId? } leave (owner must name a new owner)
 POST   /api/spaces/{spaceId}/lists               create list
 PATCH  /api/spaces/{spaceId}/lists/{listId}      edit / move to other space
 DELETE /api/spaces/{spaceId}/lists/{listId}

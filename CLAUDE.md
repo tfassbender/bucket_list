@@ -22,6 +22,7 @@ changes. Each decision is marked **Decided**, **Proposed** or **Open**.
   invite links, membership check).
 - `doc/sync.md`: refetching data when a page is entered, and optimistic locking with per-item/per-list
   version numbers (409 on conflict).
+- `doc/milestones.md`: milestones and the agreed feature scope of milestone 1.
 - `doc/design.md`: domain model, screens, UX principles, image storage and REST API sketch (draft).
 - `doc/ideas.md`: loose feature ideas (item/list details, reordering, images, …). These are **not
   requirements yet**; don't implement them until they've been refined into `design.md`.
@@ -66,9 +67,11 @@ first, then update the doc.
   file I/O); only `rest` knows HTTP. A small ArchUnit `ArchitectureTest` enforces this (rules in
   `doc/tech_stack.md`). Don't add interfaces/ports unless there's a second implementation.
 - **Testing:** JUnit 5 + RestAssured + ArchUnit (backend), Vitest (frontend), Playwright Java (e2e).
-- **Milestones:** 1 = web app (backend + SPA), 2 = Android app.
-- **Not decided yet:** the feature scope of milestone 1, hosting, deployment details. Don't start
-  implementing features before the scope is agreed.
+- **Milestones:** 1 = web app (backend + SPA), 2 = Android app. The scope of milestone 1 is in
+  `doc/milestones.md`; don't implement anything listed there under "Not in milestone 1" (e.g. images).
+- **Leaving / deleting:** an owner leaving a shared space transfers ownership; the last member leaving
+  deletes the space. Deletes ask for confirmation in a dialog; no trash/undo.
+- **Hosting, domain, SMTP:** handled by the owner outside this repo; don't plan or ask about them.
 
 ## Sibling reference projects (read-only)
 

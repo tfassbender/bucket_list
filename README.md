@@ -21,6 +21,7 @@ space, where all members see and edit the same lists. It works on desktop and is
 - [doc/tech_stack.md](doc/tech_stack.md): tech stack, repo layout and backend structure
 - [doc/accounts_and_sharing.md](doc/accounts_and_sharing.md): accounts and sharing
 - [doc/sync.md](doc/sync.md): refreshing data and avoiding lost updates
+- [doc/milestones.md](doc/milestones.md): milestones and the scope of milestone 1
 - [doc/design.md](doc/design.md): domain model, screens, API sketch
 - [doc/ideas.md](doc/ideas.md): feature ideas
 - [mockup/](mockup/): HTML/CSS mockups

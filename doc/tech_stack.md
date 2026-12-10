@@ -21,9 +21,8 @@ a final OK) or **Open** (not decided yet, don't hard-code).
 | Testing | JUnit 5 + RestAssured, ArchUnit, Vitest, Playwright (Java) | Decided |
 | Android app | Native Kotlin app, second client of the same REST API and login (see [below](#android-app-decided-stack-proposed)) | Decided (stack Proposed) |
 | Deployment | Single Quarkus JAR that also serves the built SPA | Proposed |
-| Hosting / domain | — | Open |
-| Milestones | **1: web app** (backend + SPA). **2: Android app.** | Decided |
-| Scope of the first version | Features of milestone 1 | Open |
+| Hosting / domain / SMTP | Handled by the owner outside this repo | — |
+| Milestones | **1: web app** (backend + SPA). **2: Android app.** Scope in [milestones.md](milestones.md) | Decided |
 
 ## Backend: Quarkus + Kotlin (Decided)
 
