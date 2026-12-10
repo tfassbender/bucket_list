@@ -69,6 +69,17 @@ Some changes have one obvious result, so they are sent as **intent**, not as a f
   isn't lost. A move of a deleted item returns 404, and the client refetches.
 - **Add item**: always applies, and the new item gets version 1.
 
+## Android app
+
+The Android app (milestone 2) follows the same rules as the web app; only the triggers have different names:
+
+- **Pulling:** refetch when a screen is opened and when the app returns to the foreground
+  (`Lifecycle.Event.ON_RESUME`, for example via `repeatOnLifecycle(RESUMED)`), and when the network
+  comes back (`ConnectivityManager` callback).
+- **Pending saves** are sent when the app goes to the background (`ON_STOP`).
+- **Unsaved input** in edit screens is never overwritten by a refetch.
+- **Version numbers, 409 handling and intent operations** are exactly as described above; the API is the same.
+
 ## Open questions
 
 - Should a "this list changed meanwhile" banner show up after a refetch brings in changes from the

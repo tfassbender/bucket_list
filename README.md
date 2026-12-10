@@ -10,6 +10,7 @@ space, where all members see and edit the same lists. It works on desktop and is
 
 - **Backend:** Quarkus + Kotlin, Gradle (Kotlin DSL)
 - **Frontend:** React + TypeScript + Vite, React Router, plain CSS
+- **Android app** (next milestone): native Kotlin app in `android/`, using the same REST API
 - **Storage:** JSON files and image files, no database
 - **Auth:** email + password, JWT
 - **i18n:** German (default) and English

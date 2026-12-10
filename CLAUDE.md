@@ -46,20 +46,28 @@ first, then update the doc.
   `src/styles/tokens.css` (CSS custom properties, with a dark theme). No raw hex colors or pixel spacing
   in component styles. Mobile-first: base styles for the phone, `min-width` media queries for desktop.
 - **Storage:** JSON files (`users/<id>.json`, `spaces/<id>.json`) plus plain image files, **no database**.
-- **Auth:** email + password, BCrypt, HS256 JWT, taken over from `../mr_right_puzzle`.
+- **Auth:** email + password, BCrypt, HS256 JWT, taken over from `../mr_right_puzzle`. Tokens are
+  long-lived (365 days) for web and Android; no refresh tokens. They can be revoked through a per-account
+  `tokensValidAfter` timestamp (set on password change/reset and "log out on all devices").
 - **Sharing:** shared spaces; every space endpoint checks membership and returns 404 to non-members.
 - **No live updates:** data is refetched when a page is entered or the tab becomes visible; lost updates
   are prevented with version numbers (`doc/sync.md`).
 - **i18n:** translation files, **German is the default**, English second. Never hard-code user-facing
   text; every new key goes into both `de.json` and `en.json`.
 - **Platform:** works on desktop, **optimized for mobile** (~360 to 390 px wide, touch).
-- **Repo layout:** one Gradle project with the modules `backend` / `frontend` / `e2e`.
+- **Repo layout:** one Gradle project with the modules `backend` / `frontend` / `e2e`. The Android app
+  goes into `android/` as a **separate Gradle build** in the same repo (not a module of the root build,
+  not a git submodule), so the Quarkus-pinned Kotlin version and the Android toolchain stay independent.
+- **Android app:** native Kotlin app, a second client of the same REST API and login. Token in
+  DataStore, encrypted with an Android Keystore key (Tink). de/en via string resources. Built in
+  **milestone 2**; don't start it before the web app (milestone 1) is done.
 - **Backend structure:** packages by feature (`auth`, `space`, `image`, plus `storage` and `rest`),
   loosely hexagonal. Each feature's `model` subpackage is pure Kotlin (no Quarkus, Jakarta, Jackson or
   file I/O); only `rest` knows HTTP. A small ArchUnit `ArchitectureTest` enforces this (rules in
   `doc/tech_stack.md`). Don't add interfaces/ports unless there's a second implementation.
 - **Testing:** JUnit 5 + RestAssured + ArchUnit (backend), Vitest (frontend), Playwright Java (e2e).
-- **Not decided yet:** the scope of the first version, hosting, deployment details. Don't start
+- **Milestones:** 1 = web app (backend + SPA), 2 = Android app.
+- **Not decided yet:** the feature scope of milestone 1, hosting, deployment details. Don't start
   implementing features before the scope is agreed.
 
 ## Sibling reference projects (read-only)

@@ -17,10 +17,19 @@ with a hexagonal layout. Take the code over and adapt it (package names, config 
   hashing.
 - Sessions are **HS256 JWTs** issued with `quarkus-smallrye-jwt-build` and verified by `quarkus-smallrye-jwt`.
   The user id is the `upn`/`sub` claim and the `user` group goes with `@RolesAllowed("user")`. A dev JWK is
-  committed to the repo; production overrides the key location. Tokens are valid for **30 days**, as in
-  `mr_right_puzzle`, so you don't have to log in on your phone again every day.
+  committed to the repo; production overrides the key location.
+- **Long-lived tokens: valid for 365 days**, for the web app and the Android app alike (`mr_right_puzzle`
+  uses 30 days). This is not a security-critical app, and logging in again on the phone is annoying.
+  There are no refresh tokens; after a year the user logs in again.
 - The account stores the chosen UI **language** (default `de`).
 - The SPA keeps the token in `localStorage` and sends it as `Authorization: Bearer …`.
+- The **Android app** (milestone 2) uses the same endpoints and sends the token the same way. It stores
+  the token in DataStore, encrypted with an AES key from the **Android Keystore** (via Tink), so it
+  never lies in plain text on the device and isn't readable from a backup. The password is never stored.
+  On 401 the app drops the token and shows the login screen.
+- **Revoking tokens** (Decided): because tokens live for a year, each account stores a
+  `tokensValidAfter` timestamp. Change password, reset password and "log out on all devices" set it to
+  now, and tokens issued before it are rejected. A normal logout only deletes the token on the client.
 - Email flows: email verification, resend verification, forgot/reset password and change password.
   Raw tokens are only ever emailed; only their **SHA-256 hashes** and expiry times are stored.
   "Resend" and "forgot" always respond silently, so nobody can probe which emails are registered.
