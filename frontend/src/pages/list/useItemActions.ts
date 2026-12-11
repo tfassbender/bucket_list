@@ -13,9 +13,10 @@ export function useItemActions(spaceId: string, listId: string) {
   const update = (change: Parameters<typeof updateCachedList>[3]) => updateCachedList(queryClient, spaceId, listId, change)
   const refetch = () => queryClient.invalidateQueries({ queryKey: queryKeys.list(spaceId, listId) })
 
-  async function add(title: string): Promise<void> {
+  async function add(title: string): Promise<Item> {
     const item = await itemsApi.create(spaceId, listId, { title })
     update((list) => ({ ...list, items: [...list.items, item] }))
+    return item
   }
 
   async function setDone(item: Item, done: boolean): Promise<void> {

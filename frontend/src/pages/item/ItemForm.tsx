@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Item } from '../../api/types'
 import { Icon } from '../../components/Icon'
@@ -13,10 +13,12 @@ interface ItemFormProps {
   onChange: <K extends keyof ItemDraft>(field: K, value: ItemDraft[K]) => void
   onToggleDone: () => void
   onDelete: () => void
+  /** Focuses and selects the title, so typing replaces a default title. */
+  selectTitle?: boolean
 }
 
 /** Edit mode of the item page. Check-off is sent at once; the other fields are saved with "Fertig". */
-export function ItemForm({ item, draft, onChange, onToggleDone, onDelete }: ItemFormProps) {
+export function ItemForm({ item, draft, onChange, onToggleDone, onDelete, selectTitle = false }: ItemFormProps) {
   const { t } = useTranslation()
   const id = useId()
   return (
@@ -26,7 +28,8 @@ export function ItemForm({ item, draft, onChange, onToggleDone, onDelete }: Item
       </button>
       <div className={styles.form}>
         <TextInput id={`${id}-title`} label={t('item.fields.title')} value={draft.title} maxLength={200}
-          className={styles.titleInput} onChange={(value) => onChange('title', value)} testId="item-form-title" />
+          className={styles.titleInput} onChange={(value) => onChange('title', value)} testId="item-form-title"
+          autoSelect={selectTitle} />
         <div className={ui.field}>
           <label className={ui.fieldLabel} htmlFor={`${id}-tags`}>{t('item.fields.tags')}</label>
           <TagEditor id={`${id}-tags`} tags={draft.tags} onChange={(tags) => onChange('tags', tags)} />
@@ -64,13 +67,20 @@ interface TextInputProps {
   placeholder?: string
   className?: string
   testId: string
+  autoSelect?: boolean
 }
 
-function TextInput({ id, label, value, onChange, type = 'text', maxLength, placeholder, className, testId }: TextInputProps) {
+function TextInput({ id, label, value, onChange, type = 'text', maxLength, placeholder, className, testId,
+  autoSelect = false }: TextInputProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  // Only when the input appears, not on every change, or typing would keep selecting the text.
+  useEffect(() => {
+    if (autoSelect) inputRef.current?.select()
+  }, [autoSelect])
   return (
     <div className={ui.field}>
       <label className={ui.fieldLabel} htmlFor={id}>{label}</label>
-      <input id={id} className={className ? `${ui.input} ${className}` : ui.input} type={type} value={value}
+      <input ref={inputRef} id={id} className={className ? `${ui.input} ${className}` : ui.input} type={type} value={value}
         maxLength={maxLength} placeholder={placeholder} onChange={(event) => onChange(event.target.value)}
         data-testid={testId} />
     </div>

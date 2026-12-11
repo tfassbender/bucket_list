@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 import { isApiError } from '../../api/client'
 import { queryKeys } from '../../api/queryKeys'
 import { listsApi } from '../../api/spaces'
@@ -11,6 +11,7 @@ import { Loading } from '../../components/Loading'
 import { NotFoundNotice } from '../../components/NotFoundNotice'
 import { SaveStatus } from '../../components/SaveStatus'
 import ui from '../../components/ui.module.css'
+import { opensInEditMode } from '../../lib/editState'
 import { colorVar } from '../../lib/listStyle'
 import { ListBody } from './ListBody'
 import { ListHeader } from './ListHeader'
@@ -30,7 +31,8 @@ export function ListPage() {
 
 function ListView({ detail }: { detail: ListDetail }) {
   const { t } = useTranslation()
-  const [editing, setEditing] = useState(false)
+  const location = useLocation()
+  const [editing, setEditing] = useState(() => opensInEditMode(location.state))
   const settings = useListSettings(detail)
   const style = { '--list': colorVar(editing ? settings.draft.color : detail.list.color) } as CSSProperties
 
@@ -49,7 +51,8 @@ function ListView({ detail }: { detail: ListDetail }) {
         </div>
       )}
       <ErrorMessage error={settings.error} />
-      {editing ? <ListSettingsPanel detail={detail} settings={settings} /> : <ListHeader detail={detail} />}
+      <ListHeader detail={detail} />
+      {editing && <ListSettingsPanel detail={detail} settings={settings} />}
       <ListBody detail={detail} editing={editing} />
     </main>
   )

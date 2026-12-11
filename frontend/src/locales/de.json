@@ -162,6 +162,7 @@
     "progress": "{{done}} von {{total}} erledigt",
     "progressLabel": "<b>{{done}}</b> von {{total}} erledigt",
     "editBanner": "Bearbeitungsmodus – Einträge hinzufügen, sortieren, abhaken oder löschen",
+    "settings": "Listendetails bearbeiten",
     "quickAddLabel": "Neues Ziel",
     "quickAddPlaceholder": "Neues Ziel hinzufügen …",
     "filterLabel": "Nach Tag filtern",
@@ -180,6 +181,7 @@
     "deleteMessage": "„{{title}}“ wird mit allen Einträgen endgültig gelöscht."
   },
   "item": {
+    "defaultTitle": "Neues Ziel",
     "statusOpen": "Offen",
     "statusDone": "Erledigt",
     "markDone": "„{{title}}“ abhaken",

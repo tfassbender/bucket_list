@@ -4,8 +4,11 @@ import { ErrorMessage } from '../../components/ErrorMessage'
 import { Icon } from '../../components/Icon'
 import styles from './QuickAdd.module.css'
 
-/** One field and Enter (doc/design.md, "Fast capture"); the focus stays for the next entry. */
-export function QuickAdd({ onAdd }: { onAdd: (title: string) => Promise<void> }) {
+/**
+ * One field and Enter (doc/design.md, "Fast capture"); the caller then opens the new item for details.
+ * An empty field still adds an item, with a default title that is replaced on the item page.
+ */
+export function QuickAdd({ onAdd }: { onAdd: (title: string) => Promise<unknown> }) {
   const { t } = useTranslation()
   const [title, setTitle] = useState('')
   const [error, setError] = useState<unknown>(null)
@@ -13,11 +16,11 @@ export function QuickAdd({ onAdd }: { onAdd: (title: string) => Promise<void> })
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    if (!title.trim() || busy) return
+    if (busy) return
     setBusy(true)
     setError(null)
     try {
-      await onAdd(title)
+      await onAdd(title.trim() || t('item.defaultTitle'))
       setTitle('')
     } catch (caught) {
       setError(caught)

@@ -122,11 +122,16 @@ abstract class E2eBase {
         assertThat(byTestId(page, "list-title")).hasText(title);
     }
 
-    /** Adds items with the quick-add field (the list page must be in edit mode). */
+    /**
+     * Adds items with the quick-add field (the list page must be in edit mode). Each new item opens in edit
+     * mode; going back returns to the list, still in edit mode.
+     */
     static void quickAdd(Page page, String... titles) {
         for (String title : titles) {
             byTestId(page, "quick-add-input").fill(title);
             byTestId(page, "quick-add-input").press("Enter");
+            assertThat(byTestId(page, "item-form-title")).hasValue(title);
+            byTestId(page, "back-button").click();
             assertThat(itemRow(page, title)).isVisible();
         }
     }

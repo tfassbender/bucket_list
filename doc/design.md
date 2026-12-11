@@ -63,7 +63,10 @@ shown in the mockups come later.
    - **Read-only is the default.** The only change possible is **checking items off** (the most frequent
      action on the phone); no adding, reordering or deleting.
    - **Edit mode** (pen button, closed with "Fertig"): quick-add, check off, drag-and-drop reordering
-     (also on touch), delete, and editing the list's name, description, icon and color.
+     (also on touch) and delete. Editing the list's name, description, icon and color (plus moving and
+     deleting the list) sits in a collapsed "Listendetails bearbeiten" section, since edit mode is mostly
+     used to add items. **Adding an item opens it right away in edit mode** on the item page, so details
+     can be filled in; its back button returns to the list, still in edit mode.
 4. **Item page** (mockup `mockup/item.html`): all details of one item: the first image large, title,
    status, tags, notes, target date, location, link, who added or changed it, and a gallery of all
    images, which enlarge when clicked. Read-only by default too; edit mode turns the fields into
@@ -81,7 +84,8 @@ about 30 Font Awesome Free icons (travel, nature, food, music, learning, …; se
   layouts are single column and work from about 360px wide, with large tap targets. Desktop gets the same
   layout with more room.
 - **German UI by default**, English available; all texts come from translation files.
-- **Fast capture.** Adding an item takes one field and Enter; details are optional and can be added later.
+- **Fast capture.** Adding an item takes one field and Enter; it then opens in edit mode for optional details.
+  With an empty field, the item is created as "Neues Ziel" and its title is selected on the item page.
 - **Clear attribution.** Small "added by …" / "done by …" hints in shared spaces.
 - **Light and dark theme**, following the system setting.
 - Icons are Font Awesome; no emoji used as UI icons.

@@ -36,6 +36,49 @@ class ListE2eTest extends E2eBase {
 
     @ParameterizedTest
     @EnumSource(Viewport.class)
+    void listDetailsAreCollapsedAndNewItemsOpenInEditMode(Viewport viewport) {
+        Page page = newPage(viewport);
+        registerAndOpenHome(page);
+        createList(page, "Sport");
+        byTestId(page, "edit-toggle").click();
+
+        assertThat(byTestId(page, "list-move")).isHidden();
+        byTestId(page, "list-settings-toggle").click();
+        assertThat(byTestId(page, "list-move")).isVisible();
+
+        byTestId(page, "quick-add-input").fill("Klettern");
+        byTestId(page, "quick-add-input").press("Enter");
+        byTestId(page, "item-form-notes").fill("In der Boulderhalle");
+        byTestId(page, "edit-done").click();
+        assertThat(byTestId(page, "item-notes")).hasText("In der Boulderhalle");
+
+        // Back on the list, edit mode is still on for the next item.
+        byTestId(page, "back-button").click();
+        assertThat(byTestId(page, "quick-add-input")).isVisible();
+        assertThat(itemRow(page, "Klettern")).isVisible();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Viewport.class)
+    void addingWithoutTitleCreatesItemWithSelectedDefaultTitle(Viewport viewport) {
+        Page page = newPage(viewport);
+        registerAndOpenHome(page);
+        createList(page, "Ohne Titel");
+        byTestId(page, "edit-toggle").click();
+
+        byTestId(page, "quick-add-submit").click();
+        assertThat(byTestId(page, "item-form-title")).hasValue("Neues Ziel");
+        // The default title is selected, so typing replaces it.
+        page.keyboard().type("Surfen lernen");
+        assertThat(byTestId(page, "item-form-title")).hasValue("Surfen lernen");
+        assertThat(byTestId(page, "save-status")).hasAttribute("data-status", "saved");
+
+        byTestId(page, "back-button").click();
+        assertThat(itemRow(page, "Surfen lernen")).isVisible();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Viewport.class)
     void editItemDetails(Viewport viewport) {
         Page page = newPage(viewport);
         registerAndOpenHome(page);

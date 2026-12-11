@@ -162,6 +162,7 @@
     "progress": "{{done}} of {{total}} done",
     "progressLabel": "<b>{{done}}</b> of {{total}} done",
     "editBanner": "Edit mode – add, sort, check off or delete items",
+    "settings": "Edit list details",
     "quickAddLabel": "New goal",
     "quickAddPlaceholder": "Add a new goal …",
     "filterLabel": "Filter by tag",
@@ -180,6 +181,7 @@
     "deleteMessage": "“{{title}}” will be deleted for good, with all its items."
   },
   "item": {
+    "defaultTitle": "New goal",
     "statusOpen": "Open",
     "statusDone": "Done",
     "markDone": "Check off “{{title}}”",

@@ -22,12 +22,17 @@ interface ListSettingsPanelProps {
 
 type OpenDialog = 'move' | 'delete' | null
 
-/** Edit mode: the list's own fields plus moving and deleting the list. */
+/**
+ * Edit mode: the list's own fields plus moving and deleting the list. Collapsed by default, because edit
+ * mode is mostly used to add items. The dialogs stay mounted while collapsed, so a conflict from a pending
+ * save is still shown.
+ */
 export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [dialog, setDialog] = useState<OpenDialog>(null)
+  const [expanded, setExpanded] = useState(false)
   const { spaceId, list } = detail
 
   function onMoved(moved: ListDetail) {
@@ -44,16 +49,24 @@ export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) 
 
   const changedBy = settings.conflict ? detail.people[settings.conflict.changedBy] ?? t('common.someone') : ''
   return (
-    <section className={ui.panel}>
-      <ListFieldsEditor value={settings.draft} onChange={settings.update} />
-      <div className={styles.listActions}>
-        <button type="button" className={ui.button} onClick={() => setDialog('move')} data-testid="list-move">
-          <Icon name="right-left" /> {t('list.move')}
-        </button>
-        <button type="button" className={ui.danger} onClick={() => setDialog('delete')} data-testid="list-delete">
-          <Icon name="fa-regular fa-trash-can" /> {t('list.delete')}
-        </button>
-      </div>
+    <>
+      <button type="button" className={styles.doneToggle} aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)} data-testid="list-settings-toggle">
+        <Icon name="chevron-down" className={styles.toggleIcon} /> {t('list.settings')}
+      </button>
+      {expanded && (
+        <section className={ui.panel}>
+          <ListFieldsEditor value={settings.draft} onChange={settings.update} />
+          <div className={styles.listActions}>
+            <button type="button" className={ui.button} onClick={() => setDialog('move')} data-testid="list-move">
+              <Icon name="right-left" /> {t('list.move')}
+            </button>
+            <button type="button" className={ui.danger} onClick={() => setDialog('delete')} data-testid="list-delete">
+              <Icon name="fa-regular fa-trash-can" /> {t('list.delete')}
+            </button>
+          </div>
+        </section>
+      )}
       {dialog === 'move' && (
         <MoveListDialog spaceId={spaceId} listId={list.id} onMoved={onMoved} onClose={() => setDialog(null)} />
       )}
@@ -65,6 +78,6 @@ export function ListSettingsPanel({ detail, settings }: ListSettingsPanelProps) 
         <ConflictDialog changedBy={changedBy} onKeepMine={() => void settings.keepMine()}
           onTakeTheirs={settings.takeTheirs} onClose={settings.dismissConflict} />
       )}
-    </section>
+    </>
   )
 }

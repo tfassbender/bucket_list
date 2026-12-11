@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { isApiError } from '../../api/client'
 import { queryKeys } from '../../api/queryKeys'
 import { itemsApi } from '../../api/spaces'
@@ -13,6 +13,7 @@ import { Loading } from '../../components/Loading'
 import { NotFoundNotice } from '../../components/NotFoundNotice'
 import { SaveStatus } from '../../components/SaveStatus'
 import ui from '../../components/ui.module.css'
+import { opensInEditMode } from '../../lib/editState'
 import { colorVar } from '../../lib/listStyle'
 import { ItemForm } from './ItemForm'
 import { ItemTopBar } from './ItemTopBar'
@@ -38,9 +39,13 @@ export function ItemPage() {
 function ItemScreen({ detail }: { detail: ItemDetail }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const editor = useItemEditor(detail)
-  const [editing, setEditing] = useState(false)
+  // Opened right after adding the item: start in edit mode and go back to the list in edit mode, ready for the next item.
+  const [openedFromAdd] = useState(() => opensInEditMode(location.state))
+  const [editing, setEditing] = useState(openedFromAdd)
+  const [selectTitle] = useState(() => openedFromAdd && detail.item.title === t('item.defaultTitle'))
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [error, setError] = useState<unknown>(null)
   const { spaceId, listId, item } = detail
@@ -60,7 +65,7 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
   const changedBy = editor.conflict ? detail.people[editor.conflict.changedBy] ?? t('common.someone') : ''
   return (
     <main className={`${ui.page} ${styles.itemPage}`} style={{ '--list': colorVar(detail.listColor) } as CSSProperties}>
-      <ItemTopBar detail={detail} editing={editing} onEdit={() => setEditing(true)} onDone={finishEditing} />
+      <ItemTopBar detail={detail} backToEditMode={openedFromAdd} editing={editing} onEdit={() => setEditing(true)} onDone={finishEditing} />
       {editing && (
         <div className={ui.editBanner}>
           <i className="fa-solid fa-pen" aria-hidden="true" /> {t('item.editBanner')}
@@ -70,6 +75,7 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
       <ErrorMessage error={error ?? editor.error} />
       {editing ? (
         <ItemForm item={item} draft={editor.draft} onChange={editor.update} onDelete={() => setConfirmDelete(true)}
+          selectTitle={selectTitle}
           onToggleDone={() => editor.setDone(!item.done).then(() => setError(null), setError)} />
       ) : (
         <ItemView item={item} people={detail.people} />

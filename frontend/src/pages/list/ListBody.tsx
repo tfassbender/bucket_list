@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import type { Item, ListDetail } from '../../api/types'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { Icon } from '../../components/Icon'
+import { OPEN_IN_EDIT_MODE } from '../../lib/editState'
 import { ProgressBar } from '../../components/ProgressBar'
 import { ItemRow, type DragProps } from './ItemRow'
 import { QuickAdd } from './QuickAdd'
@@ -17,6 +19,7 @@ import styles from './ListPage.module.css'
 export function ListBody({ detail, editing }: { detail: ListDetail; editing: boolean }) {
   const { t } = useTranslation()
   const { spaceId, list } = detail
+  const navigate = useNavigate()
   const actions = useItemActions(spaceId, list.id)
   const [tag, setTag] = useState<string | null>(null)
   const [showDone, setShowDone] = useState(false)
@@ -28,8 +31,15 @@ export function ListBody({ detail, editing }: { detail: ListDetail; editing: boo
   const done = visible.filter((item) => item.done)
   const report = (promise: Promise<void>) => promise.then(() => setError(null), setError)
 
+  const itemPath = (itemId: string) => `/spaces/${spaceId}/lists/${list.id}/items/${itemId}`
+  // A new item usually gets details next, so it opens right away in edit mode.
+  async function addAndOpen(title: string): Promise<void> {
+    const item = await actions.add(title)
+    navigate(itemPath(item.id), { state: OPEN_IN_EDIT_MODE })
+  }
+
   const renderItem = (item: Item, drag?: DragProps) => (
-    <ItemRow item={item} href={`/spaces/${spaceId}/lists/${list.id}/items/${item.id}`} editing={editing} drag={drag}
+    <ItemRow item={item} href={itemPath(item.id)} editing={editing} drag={drag}
       onToggleDone={() => report(actions.setDone(item, !item.done))} onDelete={() => setToDelete(item)} />
   )
   // Reordering a filtered view would be ambiguous, so drag handles only appear on the unfiltered list.
@@ -44,7 +54,7 @@ export function ListBody({ detail, editing }: { detail: ListDetail; editing: boo
             components={{ b: <b /> }} />
         </span>
       </div>
-      {editing && <QuickAdd onAdd={actions.add} />}
+      {editing && <QuickAdd onAdd={addAndOpen} />}
       <ErrorMessage error={error} />
       <TagFilter items={list.items} selected={tag} onSelect={setTag} />
       {list.items.length === 0 && <p className={styles.empty}>{t(editing ? 'list.emptyEditing' : 'list.empty')}</p>}
