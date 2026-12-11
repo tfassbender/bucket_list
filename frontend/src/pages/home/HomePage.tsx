@@ -51,9 +51,9 @@ export function HomePage() {
     <main className={ui.page}>
       <header className={ui.topbar}>
         <div className={styles.brand}>
-          <i className={`fa-solid fa-mountain-sun ${styles.brandIcon}`} aria-hidden="true" /> {t('app.name')}
+          <img className={styles.brandIcon} src="/icon-192.png" alt="" /> {t('app.name')}
         </div>
-        <Link to="/account" aria-label={t('account.title')} data-testid="account-button">
+        <Link className={styles.accountLink} to="/account" aria-label={t('account.title')} data-testid="account-button">
           <Avatar userId={me.userId} name={me.displayName} />
         </Link>
       </header>

@@ -3,15 +3,18 @@
   align-items: center;
   gap: var(--space-2);
   font-weight: 700;
-  font-size: var(--font-lg);
+  font-size: var(--font-xl);
   letter-spacing: 0.01em;
 }
 
 .brandIcon {
-  background: linear-gradient(135deg, var(--c-amber), var(--c-pink));
-  background-clip: text;
-  color: transparent;
-  font-size: var(--font-xl);
+  width: var(--size-icon-tile);
+  height: var(--size-icon-tile);
+}
+
+/* The avatar's initial is text inside a link, so the link's underline would run through it. */
+.accountLink {
+  text-decoration: none;
 }
 
 .greeting {

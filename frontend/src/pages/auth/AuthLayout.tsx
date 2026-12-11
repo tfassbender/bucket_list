@@ -16,7 +16,7 @@ export function AuthLayout({ title, children, links, onSubmit }: AuthLayoutProps
   return (
     <main className={styles.page}>
       <div className={styles.brand}>
-        <i className={`fa-solid fa-mountain-sun ${styles.brandIcon}`} aria-hidden="true" /> {t('app.name')}
+        <img className={styles.brandIcon} src="/icon-192.png" alt="" /> {t('app.name')}
       </div>
       <form className={styles.card} onSubmit={onSubmit} noValidate>
         <h1 className={styles.title}>{title}</h1>
