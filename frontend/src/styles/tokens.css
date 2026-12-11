@@ -1,6 +1,6 @@
 /*
  * Design tokens. Component styles use only these custom properties (no raw colors or pixel spacing).
- * The dark theme from the mockups is the default; a light variant follows the system setting.
+ * The dark theme from the mockups is the default; the light theme overrides it (see below).
  */
 :root {
   color-scheme: dark;
@@ -62,27 +62,29 @@
   --breakpoint-desktop: 768px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #f6f6fb;
-    --bg-elevated: #ffffff;
-    --bg-elevated-2: #ececf6;
-    --border: #d9d9ea;
-    --text: #1a1b2e;
-    --text-muted: #55587a;
-    --text-faint: #8a8cab;
-    --on-accent: #1a1b2e;
-    --backdrop: rgba(20, 20, 40, 0.35);
-    --shadow-lg: 0 16px 48px rgba(20, 20, 40, 0.18);
-    --shadow-drag: 0 12px 32px rgba(20, 20, 40, 0.2);
+/*
+ * Light theme. `data-theme` on <html> is always the resolved theme (dark or light): the account setting
+ * "system" is resolved in src/lib/theme.ts (and before the first paint in index.html).
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f6fb;
+  --bg-elevated: #ffffff;
+  --bg-elevated-2: #ececf6;
+  --border: #d9d9ea;
+  --text: #1a1b2e;
+  --text-muted: #55587a;
+  --text-faint: #8a8cab;
+  --on-accent: #1a1b2e;
+  --backdrop: rgba(20, 20, 40, 0.35);
+  --shadow-lg: 0 16px 48px rgba(20, 20, 40, 0.18);
+  --shadow-drag: 0 12px 32px rgba(20, 20, 40, 0.2);
 
-    --c-coral: #e5484d;
-    --c-amber: #d99a00;
-    --c-mint: #12a37a;
-    --c-sky: #0e8fc2;
-    --c-violet: #7c5ce6;
-    --c-pink: #d6408f;
-    --c-lime: #5f9e0a;
-  }
+  --c-coral: #e5484d;
+  --c-amber: #d99a00;
+  --c-mint: #12a37a;
+  --c-sky: #0e8fc2;
+  --c-violet: #7c5ce6;
+  --c-pink: #d6408f;
+  --c-lime: #5f9e0a;
 }

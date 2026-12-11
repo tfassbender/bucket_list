@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f1020" />
     <title>Bucket List</title>
+    <script>
+      // Applies the theme remembered on this device before the first paint, so there is no flash of the
+      // wrong theme. Same logic as src/lib/theme.ts, which takes over once the app has loaded.
+      (function () {
+        var theme = localStorage.getItem('bucketlist.theme')
+        var light = theme === 'light' || (theme !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)
+        document.documentElement.dataset.theme = light ? 'light' : 'dark'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

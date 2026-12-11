@@ -32,11 +32,12 @@ under `/api`, send and receive JSON, and, except where marked *public*, need
 | POST | `/change-password` | `{ currentPassword, newPassword }` | `AuthResponse` (revokes all older tokens) |
 | POST | `/logout-all` | | `AuthResponse` with a fresh token (revokes all older tokens) |
 | PUT | `/language` | `{ language }` (`de` or `en`) | `Me` |
+| PUT | `/theme` | `{ theme }` (`system`, `dark` or `light`) | `Me` |
 | PUT | `/display-name` | `{ displayName }` | `Me` |
 
 ```
-Me           { userId, email, displayName, emailVerified, language }
-AuthResponse { userId, email, displayName, emailVerified, language, token }
+Me           { userId, email, displayName, emailVerified, language, theme }
+AuthResponse { userId, email, displayName, emailVerified, language, theme, token }
 ```
 
 Display names: 3 to 15 characters, letters (incl. äöüÄÖÜß), digits, `_`, `-`; unique ignoring case.
@@ -46,7 +47,7 @@ Passwords: at least 8 characters, at most 72 bytes. Email flows return **503
 Auth error codes: `INVALID_EMAIL`, `INVALID_DISPLAY_NAME`, `PASSWORD_TOO_SHORT`, `PASSWORD_TOO_LONG`,
 `EMAIL_TAKEN`, `DISPLAY_NAME_TAKEN`, `MISSING_CREDENTIALS`, `INVALID_CREDENTIALS`, `EMAIL_NOT_VERIFIED`,
 `INVALID_RESET_TOKEN`, `INVALID_VERIFICATION_TOKEN`, `EMAIL_FEATURES_DISABLED`, `USER_NOT_FOUND`,
-`INVALID_LANGUAGE`.
+`INVALID_LANGUAGE`, `INVALID_THEME`.
 
 ## Spaces
 

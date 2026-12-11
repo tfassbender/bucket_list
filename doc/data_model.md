@@ -22,6 +22,7 @@ classDiagram
         Instant? passwordResetTokenExpiresAt
         Instant createdAt
         String language  «de | en»
+        String theme  «system | dark | light»
         Instant? tokensValidAfter
     }
 

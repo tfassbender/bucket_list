@@ -193,6 +193,16 @@ class AuthServiceTest {
     }
 
     @Test
+    fun `theme defaults to system and accepts only system, dark and light`() {
+        val auth = service(emailDisabled = true)
+        val userId = auth.register(tobias).user.id
+
+        assertEquals("system", auth.me(userId).theme)
+        assertEquals("light", auth.updateTheme(userId, "light").theme)
+        assertEquals(AuthError.INVALID_THEME, assertThrows<AuthException> { auth.updateTheme(userId, "blue") }.error)
+    }
+
+    @Test
     fun `passwords over 72 bytes are rejected`() {
         val error = assertThrows<AuthException> { service(emailDisabled = true).register(tobias.copy(password = "ä".repeat(37))) }
 

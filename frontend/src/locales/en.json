@@ -224,6 +224,12 @@
       "de": "Deutsch",
       "en": "English"
     },
+    "theme": "Theme",
+    "themes": {
+      "system": "Same as device",
+      "dark": "Dark",
+      "light": "Light"
+    },
     "changePassword": "Change password",
     "currentPassword": "Current password",
     "passwordChanged": "Password changed. Other devices are now logged out.",
@@ -254,6 +260,7 @@
     "EMAIL_FEATURES_DISABLED": "Email features are turned off on this server.",
     "USER_NOT_FOUND": "The account was not found.",
     "INVALID_LANGUAGE": "This language is not supported.",
+    "INVALID_THEME": "This theme is not supported.",
     "SPACE_NOT_FOUND": "This space doesn't exist (anymore), or you're not a member.",
     "LIST_NOT_FOUND": "This list doesn't exist anymore.",
     "ITEM_NOT_FOUND": "This item doesn't exist anymore.",

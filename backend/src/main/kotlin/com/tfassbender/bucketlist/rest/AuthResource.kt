@@ -81,6 +81,12 @@ class AuthResource(private val auth: AuthService) {
         auth.updateLanguage(currentUserId(securityContext), request.language).toMeResponse()
 
     @PUT
+    @Path("/theme")
+    @RolesAllowed("user")
+    fun updateTheme(@Context securityContext: SecurityContext, request: UpdateThemeRequestDto): MeResponse =
+        auth.updateTheme(currentUserId(securityContext), request.theme).toMeResponse()
+
+    @PUT
     @Path("/display-name")
     @RolesAllowed("user")
     fun updateDisplayName(@Context securityContext: SecurityContext, request: UpdateDisplayNameRequestDto): MeResponse =

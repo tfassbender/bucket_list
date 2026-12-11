@@ -7,6 +7,7 @@ import type { Language } from '../../api/types'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import ui from '../../components/ui.module.css'
 import { applyLanguage, SUPPORTED_LANGUAGES } from '../../i18n'
+import { applyTheme, currentTheme, THEMES, type Theme } from '../../lib/theme'
 import styles from './AccountPage.module.css'
 
 export function DisplayNameSection({ displayName }: { displayName: string }) {
@@ -68,6 +69,38 @@ export function LanguageSection() {
         onChange={(event) => change(event.target.value as Language)} data-testid="account-language">
         {SUPPORTED_LANGUAGES.map((language) => (
           <option key={language} value={language}>{t(`account.languages.${language}`)}</option>
+        ))}
+      </select>
+      <ErrorMessage error={error} />
+    </div>
+  )
+}
+
+/** Like the language: applied at once and saved to the account, so every device uses the same theme. */
+export function ThemeSection() {
+  const { t } = useTranslation()
+  const queryClient = useQueryClient()
+  const [theme, setTheme] = useState<Theme>(currentTheme)
+  const [error, setError] = useState<unknown>(null)
+
+  async function change(next: Theme) {
+    applyTheme(next)
+    setTheme(next)
+    setError(null)
+    try {
+      queryClient.setQueryData(queryKeys.me, await authApi.updateTheme(next))
+    } catch (caught) {
+      setError(caught)
+    }
+  }
+
+  return (
+    <div className={`${ui.section} ${ui.field}`}>
+      <label className={ui.fieldLabel} htmlFor="account-theme">{t('account.theme')}</label>
+      <select id="account-theme" className={ui.input} value={theme}
+        onChange={(event) => change(event.target.value as Theme)} data-testid="account-theme">
+        {THEMES.map((option) => (
+          <option key={option} value={option}>{t(`account.themes.${option}`)}</option>
         ))}
       </select>
       <ErrorMessage error={error} />

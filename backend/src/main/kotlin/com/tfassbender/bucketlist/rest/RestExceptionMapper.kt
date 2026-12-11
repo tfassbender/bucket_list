@@ -54,6 +54,7 @@ class RestExceptionMapper @Inject constructor(
     private fun statusFor(error: AuthError): Response.Status = when (error) {
         AuthError.INVALID_EMAIL,
         AuthError.INVALID_LANGUAGE,
+        AuthError.INVALID_THEME,
         AuthError.INVALID_DISPLAY_NAME,
         AuthError.PASSWORD_TOO_SHORT,
         AuthError.PASSWORD_TOO_LONG,

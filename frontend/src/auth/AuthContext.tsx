@@ -6,6 +6,7 @@ import { getToken, onUnauthorized, setToken } from '../api/client'
 import { queryKeys } from '../api/queryKeys'
 import type { AuthResponse, Me } from '../api/types'
 import { applyLanguage, toSupportedLanguage } from '../i18n'
+import { applyTheme, toTheme } from '../lib/theme'
 import { loginPath } from './redirect'
 
 interface AuthContextValue {
@@ -27,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
   const meQuery = useQuery({ queryKey: queryKeys.me, queryFn: authApi.me, enabled: token !== null })
   useAccountLanguage(meQuery.data)
+  useAccountTheme(meQuery.data)
 
   const forgetSession = useCallback(() => {
     setToken(null)
@@ -62,8 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 function toMe(response: AuthResponse): Me {
-  const { userId, email, displayName, emailVerified, language } = response
-  return { userId, email, displayName, emailVerified, language }
+  const { userId, email, displayName, emailVerified, language, theme } = response
+  return { userId, email, displayName, emailVerified, language, theme }
 }
 
 /** The account's language wins over the browser language once the user is known. */
@@ -72,6 +74,14 @@ function useAccountLanguage(me: Me | undefined) {
     const language = toSupportedLanguage(me?.language)
     if (language) applyLanguage(language)
   }, [me?.language])
+}
+
+/** Like the language, the account's theme wins over the one remembered on this device. */
+function useAccountTheme(me: Me | undefined) {
+  useEffect(() => {
+    const theme = toTheme(me?.theme)
+    if (theme) applyTheme(theme)
+  }, [me?.theme])
 }
 
 export function useAuth(): AuthContextValue {

@@ -6,7 +6,7 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 |---|---|---|
 | 1 | Web app: backend + SPA | Decided (scope below) |
 | 2 | Android app, using the same REST API (see [tech_stack.md](tech_stack.md#android-app-decided-stack-proposed)) | Decided |
-| later | Images and the other items under "Not in milestone 1" | Open |
+| later | The items under "Not in milestone 1" | Open |
 
 ## Milestone 1: web app (Decided)
 
@@ -41,13 +41,16 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 - Read-only by default, edit mode per page (as in the mockups).
 - Refetch on page enter / tab visible, optimistic locking with 409 handling ([sync.md](sync.md)).
 - German (default) and English, dark theme, mobile-first.
+- Theme setting per account: same as device, dark or light ([design.md](design.md#ux-principles)).
 - Deployable as a single Quarkus JAR that serves the SPA.
 - Tests: unit + REST tests in the backend, Vitest in the frontend, Playwright e2e for the main flows
   (register, create list, add/check off item, invite and join a shared space).
 
+### Images (added to milestone 1 on 2026-12-11)
+- Photo gallery per item: upload (resized in the browser), lightbox, delete
+  ([design.md](design.md#images)).
+
 ### Not in milestone 1
-- **Images** (upload, gallery, lightbox). The storage layout is already planned, so they can be added
-  without restructuring ([design.md](design.md#images)).
 - Recent activity on the home page. The `createdBy` / `updatedBy` fields are still stored.
 - PWA (installable app).
 - Comments, random pick, cost/priority, map view and the other ideas in [ideas.md](ideas.md).

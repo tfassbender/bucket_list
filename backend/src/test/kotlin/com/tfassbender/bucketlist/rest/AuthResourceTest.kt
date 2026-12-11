@@ -66,6 +66,18 @@ class AuthResourceTest {
     }
 
     @Test
+    fun `theme is part of the account and can be changed`() {
+        val user = registerUser()
+
+        user.request().get("/api/auth/me").then().statusCode(200).body("theme", equalTo("system"))
+        user.request().body(mapOf("theme" to "dark")).put("/api/auth/theme")
+            .then().statusCode(200).body("theme", equalTo("dark"))
+        user.request().get("/api/auth/me").then().statusCode(200).body("theme", equalTo("dark"))
+        user.request().body(mapOf("theme" to "blue")).put("/api/auth/theme")
+            .then().statusCode(400).body("code", equalTo("INVALID_THEME"))
+    }
+
+    @Test
     fun `email flows are disabled in the test profile`() {
         given().get("/api/auth/config").then().statusCode(200).body("emailDisabled", equalTo(true))
         given().contentType(ContentType.JSON).body(mapOf("email" to "x@example.com"))

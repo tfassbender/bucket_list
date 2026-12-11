@@ -72,7 +72,7 @@ first, then update the doc.
   `doc/tech_stack.md`). Don't add interfaces/ports unless there's a second implementation.
 - **Testing:** JUnit 5 + RestAssured + ArchUnit (backend), Vitest (frontend), Playwright Java (e2e).
 - **Milestones:** 1 = web app (backend + SPA), 2 = Android app. The scope of milestone 1 is in
-  `doc/milestones.md`; don't implement anything listed there under "Not in milestone 1" (e.g. images).
+  `doc/milestones.md`; don't implement anything listed there under "Not in milestone 1" (e.g. PWA, recent activity).
 - **Leaving / deleting:** an owner leaving a shared space transfers ownership; the last member leaving
   deletes the space. Deletes ask for confirmation in a dialog; no trash/undo.
 - **Hosting, domain, SMTP:** handled by the owner outside this repo; don't plan or ask about them.

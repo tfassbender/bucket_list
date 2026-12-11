@@ -224,6 +224,12 @@
       "de": "Deutsch",
       "en": "English"
     },
+    "theme": "Design",
+    "themes": {
+      "system": "Wie das Gerät",
+      "dark": "Dunkel",
+      "light": "Hell"
+    },
     "changePassword": "Passwort ändern",
     "currentPassword": "Aktuelles Passwort",
     "passwordChanged": "Passwort geändert. Andere Geräte sind jetzt abgemeldet.",
@@ -254,6 +260,7 @@
     "EMAIL_FEATURES_DISABLED": "E-Mail-Funktionen sind auf diesem Server ausgeschaltet.",
     "USER_NOT_FOUND": "Das Konto wurde nicht gefunden.",
     "INVALID_LANGUAGE": "Diese Sprache wird nicht unterstützt.",
+    "INVALID_THEME": "Dieses Design wird nicht unterstützt.",
     "SPACE_NOT_FOUND": "Diesen Bereich gibt es nicht (mehr), oder du bist kein Mitglied.",
     "LIST_NOT_FOUND": "Diese Liste gibt es nicht mehr.",
     "ITEM_NOT_FOUND": "Diesen Eintrag gibt es nicht mehr.",

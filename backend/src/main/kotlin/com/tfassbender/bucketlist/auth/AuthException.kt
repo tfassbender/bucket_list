@@ -32,4 +32,5 @@ enum class AuthError {
     EMAIL_FEATURES_DISABLED,
     USER_NOT_FOUND,
     INVALID_LANGUAGE,
+    INVALID_THEME,
 }

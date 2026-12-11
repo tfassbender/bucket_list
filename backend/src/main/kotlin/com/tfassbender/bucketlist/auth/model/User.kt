@@ -26,6 +26,8 @@ data class User(
     val passwordResetTokenExpiresAt: Instant? = null,
     val createdAt: Instant,
     val language: String = DEFAULT_LANGUAGE,
+    /** Color theme of the UI; stored per account so it follows the user to every device, like [language]. */
+    val theme: String = DEFAULT_THEME,
     val tokensValidAfter: Instant? = null,
 ) {
     /** JWT `iat` has second precision, so the comparison is done in whole seconds. */
@@ -35,5 +37,7 @@ data class User(
     companion object {
         const val DEFAULT_LANGUAGE = "de"
         val SUPPORTED_LANGUAGES = setOf("de", "en")
+        const val DEFAULT_THEME = "system"
+        val SUPPORTED_THEMES = setOf("system", "dark", "light")
     }
 }

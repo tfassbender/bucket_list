@@ -140,8 +140,9 @@ Still a candidate: **vite-plugin-pwa** (installable app), not in milestone 1.
 | Tailwind CSS | Fast to write, consistent spacing/colors from the default scale, good responsive utilities. | Another tool and its class vocabulary; long `className` strings in JSX; for a handful of screens its main advantage (consistency across a large team or codebase) barely matters. |
 
 Decision: **plain CSS**, because the app has only a few screens:
-- `src/styles/tokens.css` defines colors, spacing, radii and font sizes as CSS custom properties, with a
-  dark-theme override under `@media (prefers-color-scheme: dark)`;
+- `src/styles/tokens.css` defines colors, spacing, radii and font sizes as CSS custom properties, with the
+  dark theme as default and a light-theme override under `:root[data-theme='light']` (the account setting
+  "system" is resolved to dark/light in `src/lib/theme.ts`);
 - `src/styles/global.css` holds the reset, base element styles and the layout shell;
 - one `Component.module.css` per component, using only the tokens (no raw hex colors or pixel spacing);
 - mobile-first: base styles target the phone, `@media (min-width: …)` adds desktop enhancements.

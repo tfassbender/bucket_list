@@ -8,6 +8,7 @@ export interface Me {
   displayName: string
   emailVerified: boolean
   language: string | null
+  theme: string | null
 }
 
 export interface AuthResponse extends Me {

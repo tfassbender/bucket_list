@@ -1,6 +1,7 @@
 package com.tfassbender.bucketlist.e2e;
 
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.ColorScheme;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
@@ -56,6 +57,31 @@ class AccountE2eTest extends E2eBase {
 
         assertStillLoggedIn(phone);
         assertLoggedOut(laptop);
+    }
+
+    @ParameterizedTest
+    @EnumSource(Viewport.class)
+    void themeIsStoredInTheAccountAndSystemFollowsTheDevice(Viewport viewport) {
+        Page phone = newPage(viewport);
+        String name = registerAndOpenHome(phone);
+        phone.emulateMedia(new Page.EmulateMediaOptions().setColorScheme(ColorScheme.DARK));
+        assertThat(phone.locator("html")).hasAttribute("data-theme", "dark");
+        // "system" (the default) follows the device setting.
+        phone.emulateMedia(new Page.EmulateMediaOptions().setColorScheme(ColorScheme.LIGHT));
+        assertThat(phone.locator("html")).hasAttribute("data-theme", "light");
+
+        byTestId(phone, "account-button").click();
+        byTestId(phone, "account-theme").selectOption("dark");
+        assertThat(phone.locator("html")).hasAttribute("data-theme", "dark");
+
+        // Another device with a light system setting gets the account's theme after logging in.
+        Page laptop = newPage(viewport);
+        laptop.emulateMedia(new Page.EmulateMediaOptions().setColorScheme(ColorScheme.LIGHT));
+        logIn(laptop, name);
+        assertThat(laptop.locator("html")).hasAttribute("data-theme", "dark");
+        laptop.reload();
+        assertThat(byTestId(laptop, "space-switcher")).isVisible();
+        assertThat(laptop.locator("html")).hasAttribute("data-theme", "dark");
     }
 
     /**

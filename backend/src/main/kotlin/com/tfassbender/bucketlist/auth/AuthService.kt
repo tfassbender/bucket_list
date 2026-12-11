@@ -218,6 +218,15 @@ class AuthService(
         return updated
     }
 
+    fun updateTheme(userId: UserId, theme: String): User {
+        if (theme !in User.SUPPORTED_THEMES) {
+            throw AuthException(AuthError.INVALID_THEME, "Unsupported theme: $theme")
+        }
+        val updated = requireUser(userId).copy(theme = theme)
+        users.save(updated)
+        return updated
+    }
+
     fun updateDisplayName(userId: UserId, displayName: String): User {
         validateDisplayName(displayName)
         synchronized(writeLock) {

@@ -4,7 +4,7 @@ import { useAuth } from '../../auth/AuthContext'
 import { Icon } from '../../components/Icon'
 import ui from '../../components/ui.module.css'
 import { ChangePasswordSection } from './ChangePasswordSection'
-import { DisplayNameSection, LanguageSection } from './ProfileSections'
+import { DisplayNameSection, LanguageSection, ThemeSection } from './ProfileSections'
 import { LogoutSection } from './LogoutSection'
 import styles from './AccountPage.module.css'
 
@@ -23,6 +23,7 @@ export function AccountPage() {
       <p className={styles.email}>{me.email}</p>
       <DisplayNameSection displayName={me.displayName} />
       <LanguageSection />
+      <ThemeSection />
       <ChangePasswordSection />
       <LogoutSection />
     </main>

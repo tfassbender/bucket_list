@@ -87,21 +87,57 @@ about 30 Font Awesome Free icons (travel, nature, food, music, learning, …; se
 - **Fast capture.** Adding an item takes one field and Enter; it then opens in edit mode for optional details.
   With an empty field, the item is created as "Neues Ziel" and its title is selected on the item page.
 - **Clear attribution.** Small "added by …" / "done by …" hints in shared spaces.
-- **Light and dark theme**, following the system setting.
+- **Dark and light theme** (Decided). A setting on the account page: "same as device" (default), dark
+  or light. Stored in the account like the language, so it follows the user to every device; the last
+  theme is also remembered per device and applied before the first paint, so there is no flash.
 - Icons are Font Awesome; no emoji used as UI icons.
 - PWA (installable on the home screen) is a likely follow-up and is cheap with a static SPA.
 
 ## Images
 
-Still an idea (see [ideas.md](ideas.md)), but the storage is planned so images can be added without
-restructuring anything:
+Scope (**Decided**): a photo gallery per **item** (no list covers), with a lightbox, as in
+`mockup/item.html`. Images are loaded through **short-lived signed URLs** (**Decided**). The details
+below are **Proposed**.
 
-- Files live in `data/images/<spaceId>/<imageId>.<ext>`, together with a small thumbnail.
-- **The client resizes before uploading** (for example to a 2000 px long edge, as JPEG/WebP), because
-  phone photos are 5 to 10 MB. The server still enforces a size limit and an allow-list of image types.
-- Images are served through the backend with the same space-membership check as all other data. A plain
-  `<img src>` can't send the bearer token, so either the client fetches images as blobs, or the API hands
-  out short-lived signed image URLs. To be decided when we implement images.
+### Upload
+- The **client resizes and re-encodes** every photo before uploading, because phone photos are 5 to
+  10 MB: a JPEG with at most 2000 px on the long edge (quality 0.85) plus a thumbnail of at most 480 px.
+  Drawing the photo on a canvas applies the EXIF orientation and drops all EXIF data, including the
+  GPS position. iOS Safari already turns HEIC into JPEG when a photo is picked.
+- One multipart request with both parts (`image`, `thumbnail`). The server does **no image
+  processing**. It only checks the type (JPEG magic bytes) and the size (image ≤ 5 MB, thumbnail ≤ 512 KB).
+- At most **20 images per item**. Picking several photos uploads them one by one, each with a progress
+  indicator.
+- Adding and removing an image are **intent operations** (doc/sync.md). They don't need a `baseVersion`,
+  so they never conflict with someone editing the text fields. They do raise the item's `version`.
+
+### Storage
+- Files: `data/images/<spaceId>/<imageId>.jpg` and `<imageId>.thumb.jpg`.
+- The item stores the metadata: `images: [{ id, createdBy, createdAt }]`, in upload order.
+- Deleting an item, a list or a space deletes its image files. **Moving a list** to another space moves
+  its image files too.
+- The files are written before the item JSON. If saving the item fails, the files are removed again.
+
+### Serving: signed URLs
+- Every item in an API response carries, for each image, a `url` and a `thumbnailUrl`, for example
+  `/api/images/<spaceId>/<imageId>?size=thumb&exp=<epochSeconds>&sig=<HMAC-SHA256>`. They are only
+  handed to space members, so the signature replaces the membership check, and `<img src>` works without a
+  bearer token. The Android app can use them with its image loader the same way.
+- Expiry is **24 h**, with `exp` rounded up to the next full hour. The URLs therefore stay the same for an
+  hour and the browser cache can hit (`Cache-Control: private, max-age` = remaining lifetime).
+- Signing key: `bucketlist.images.signing-key`. If it isn't set, a random key is generated at startup,
+  which only invalidates the URLs that have been issued; clients refetch anyway.
+- Trade-off: someone who leaves a space can still open image URLs they already received, for up to 24 h.
+
+### UI
+- Item page, read mode: thumbnail grid. Tapping opens the lightbox: full image, previous/next by
+  swipe or arrow keys, closed with ×, Escape or the back button.
+- Edit mode: "Add photos" (`<input type="file" accept="image/*" multiple>`; phones offer the camera),
+  and a delete button per image, with a confirmation dialog.
+- List page: items with photos show a small camera icon with the count.
+
+### Not now
+Captions, reordering images, list covers, video.
 
 ## REST API sketch
 

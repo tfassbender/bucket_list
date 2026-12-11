@@ -17,5 +17,6 @@ export const authApi = {
     api<AuthResponse>('POST', '/auth/change-password', { currentPassword, newPassword }),
   logoutAll: () => api<AuthResponse>('POST', '/auth/logout-all'),
   updateLanguage: (language: string) => api<Me>('PUT', '/auth/language', { language }),
+  updateTheme: (theme: string) => api<Me>('PUT', '/auth/theme', { theme }),
   updateDisplayName: (displayName: string) => api<Me>('PUT', '/auth/display-name', { displayName }),
 }
