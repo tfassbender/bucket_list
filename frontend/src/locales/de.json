@@ -60,7 +60,10 @@
     "progress": "<strong>{{done}}</strong> von {{total}} Träumen in diesem Bereich schon erlebt",
     "lists": "Listen",
     "noLists": "Hier gibt es noch keine Listen. Leg die erste an!",
-    "newList": "Neue Liste"
+    "newList": "Neue Liste",
+    "sortLists": "Listen sortieren",
+    "editBanner": "Listen an den Griffen in die gewünschte Reihenfolge ziehen",
+    "dragHandle": "„{{title}}“ verschieben"
   },
   "space": {
     "eyebrow": "Bereich",

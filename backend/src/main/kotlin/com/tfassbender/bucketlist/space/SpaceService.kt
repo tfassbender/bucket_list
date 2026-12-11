@@ -161,6 +161,11 @@ class SpaceService(
         }
     }
 
+    /** Changes the position of a list within its space; [afterListId] `null` moves it to the top. */
+    fun reorderList(userId: UserId, spaceId: SpaceId, listId: ListId, afterListId: ListId?) {
+        modify(userId, spaceId) { it.moveList(listId, afterListId) }
+    }
+
     // ---- Items --------------------------------------------------------------------------------------
 
     fun addItem(userId: UserId, spaceId: SpaceId, listId: ListId, fields: ItemFields): Item {

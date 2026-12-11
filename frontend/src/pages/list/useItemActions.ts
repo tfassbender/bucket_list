@@ -2,7 +2,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { itemsApi } from '../../api/spaces'
 import { queryKeys } from '../../api/queryKeys'
 import type { Item } from '../../api/types'
-import { moveItemAfter, removeItem, replaceItem, updateCachedList } from './listCache'
+import { moveAfter } from '../../lib/order'
+import { removeItem, replaceItem, updateCachedList } from './listCache'
 
 /**
  * Item changes from the list page. Check-off and moves are applied optimistically (they are "intent"
@@ -31,7 +32,7 @@ export function useItemActions(spaceId: string, listId: string) {
   }
 
   async function move(itemId: string, afterItemId: string | null): Promise<void> {
-    update((list) => ({ ...list, items: moveItemAfter(list.items, itemId, afterItemId) }))
+    update((list) => ({ ...list, items: moveAfter(list.items, itemId, afterItemId) }))
     try {
       await itemsApi.move(spaceId, listId, itemId, afterItemId)
     } catch (error) {

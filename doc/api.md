@@ -80,6 +80,7 @@ people       { "<userId>": "<displayName>", … }        // everyone referenced 
 | PATCH | `/spaces/{spaceId}/lists/{listId}` | `{ baseVersion, title, description?, icon, color }` | `ListDetail` or 409 |
 | DELETE | `/spaces/{spaceId}/lists/{listId}` | | 204 |
 | POST | `/spaces/{spaceId}/lists/{listId}/move` | `{ targetSpaceId }` | `ListDetail` (now in the target space; caller must be a member of both) |
+| POST | `/spaces/{spaceId}/lists/{listId}/reorder` | `{ afterListId }` (`null` = to the top) | 204 (position within the space; no version check) |
 
 ```
 ListSummary { id, title, description, icon, color, version, itemCount, doneCount,

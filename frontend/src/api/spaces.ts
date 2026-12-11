@@ -23,6 +23,9 @@ export const spacesApi = {
 export const listsApi = {
   create: (spaceId: string, fields: ListFields) => api<ListDetail>('POST', `${space(spaceId)}/lists`, fields),
   get: (spaceId: string, listId: string) => api<ListDetail>('GET', list(spaceId, listId)),
+  /** Position within the space (afterListId null = to the top); `move` moves to another space. */
+  reorder: (spaceId: string, listId: string, afterListId: string | null) =>
+    api<void>('POST', `${list(spaceId, listId)}/reorder`, { afterListId }),
   update: (spaceId: string, listId: string, baseVersion: number, fields: ListFields) =>
     api<ListDetail>('PATCH', list(spaceId, listId), { baseVersion, ...fields }),
   remove: (spaceId: string, listId: string) => api<void>('DELETE', list(spaceId, listId)),

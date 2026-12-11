@@ -1,17 +1,12 @@
-import type { CSSProperties, HTMLAttributes, Ref } from 'react'
+import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { Item } from '../../api/types'
 import { Icon } from '../../components/Icon'
+import type { DragProps } from '../../components/SortableList'
 import ui from '../../components/ui.module.css'
 import { tagColor } from '../../lib/listStyle'
 import styles from './ItemRow.module.css'
-
-export interface DragProps {
-  handleRef: Ref<HTMLButtonElement>
-  handleProps: HTMLAttributes<HTMLButtonElement>
-  dragging: boolean
-}
 
 interface ItemRowProps {
   item: Item

@@ -77,6 +77,14 @@ class ListResource(
     fun moveList(@PathParam("listId") listId: String, request: MoveListRequestDto): ListDetailDto =
         spaces.moveList(me, space, ListId(listId), SpaceId(request.targetSpaceId)).let { (space, list) -> detail(space, list) }
 
+    /** Position within the space; not to be confused with [moveList], which moves to another space. */
+    @POST
+    @Path("/{listId}/reorder")
+    fun reorderList(@PathParam("listId") listId: String, request: ReorderListRequestDto?): Response {
+        spaces.reorderList(me, space, ListId(listId), request?.afterListId?.let(::ListId))
+        return Response.noContent().build()
+    }
+
     @POST
     @Path("/{listId}/items")
     fun addItem(@PathParam("listId") listId: String, request: ItemRequestDto): Response {

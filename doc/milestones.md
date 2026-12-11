@@ -29,6 +29,7 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 - Create, edit and delete lists: title, description, icon, color.
 - Progress per list and per space (done / total).
 - **Move a list to another space.**
+- **Reorder the lists** of a space with drag and drop (edit mode on the home page).
 
 ### Items
 - Add (quick-add), edit, check off / un-check, delete (with a confirmation dialog).

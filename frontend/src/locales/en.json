@@ -60,7 +60,10 @@
     "progress": "<strong>{{done}}</strong> of {{total}} dreams in this space already lived",
     "lists": "Lists",
     "noLists": "No lists here yet. Create the first one!",
-    "newList": "New list"
+    "newList": "New list",
+    "sortLists": "Reorder lists",
+    "editBanner": "Drag the lists by their handles into the order you want",
+    "dragHandle": "Move “{{title}}”"
   },
   "space": {
     "eyebrow": "Space",

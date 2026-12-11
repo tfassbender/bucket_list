@@ -3,13 +3,13 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import type { Item, ListDetail } from '../../api/types'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
+import { SortableList, type DragProps } from '../../components/SortableList'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { Icon } from '../../components/Icon'
 import { OPEN_IN_EDIT_MODE } from '../../lib/editState'
 import { ProgressBar } from '../../components/ProgressBar'
-import { ItemRow, type DragProps } from './ItemRow'
+import { ItemRow } from './ItemRow'
 import { QuickAdd } from './QuickAdd'
-import { SortableItemList } from './SortableItemList'
 import { TagFilter } from './TagFilter'
 import { useItemActions } from './useItemActions'
 import listStyles from './ItemList.module.css'
@@ -59,7 +59,7 @@ export function ListBody({ detail, editing }: { detail: ListDetail; editing: boo
       <TagFilter items={list.items} selected={tag} onSelect={setTag} />
       {list.items.length === 0 && <p className={styles.empty}>{t(editing ? 'list.emptyEditing' : 'list.empty')}</p>}
       {sortable ? (
-        <SortableItemList items={open} renderItem={renderItem}
+        <SortableList items={open} renderItem={renderItem} className={listStyles.items}
           onMove={(itemId, afterItemId) => report(actions.move(itemId, afterItemId))} />
       ) : (
         <ul className={listStyles.items}>{open.map((item) => <li key={item.id}>{renderItem(item)}</li>)}</ul>

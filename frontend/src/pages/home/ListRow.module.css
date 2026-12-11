@@ -74,3 +74,44 @@
     padding: var(--space-3) var(--space-4);
   }
 }
+
+/* ---- Edit mode: drag handle left of the card ---- */
+.sortable {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sortable .row {
+  flex: 1;
+  min-width: 0;
+}
+
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-check);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: grab;
+  /* The browser must not scroll while the handle is dragged. */
+  touch-action: none;
+}
+
+.dragging {
+  position: relative;
+  z-index: 2;
+}
+
+.dragging .row {
+  border-color: var(--c);
+  box-shadow: var(--shadow-drag), 0 0 0 var(--size-line) var(--c);
+}
+
+.dragging .handle {
+  color: var(--c);
+}

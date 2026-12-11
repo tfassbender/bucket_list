@@ -21,15 +21,6 @@ export function removeItem(list: BucketList, itemId: string): BucketList {
   return { ...list, items: list.items.filter((item) => item.id !== itemId) }
 }
 
-/** Mirrors the server's "move item after X" (null = to the top) on the local order. */
-export function moveItemAfter(items: Item[], itemId: string, afterItemId: string | null): Item[] {
-  const moving = items.find((item) => item.id === itemId)
-  if (!moving) return items
-  const rest = items.filter((item) => item.id !== itemId)
-  const index = afterItemId === null ? 0 : rest.findIndex((item) => item.id === afterItemId) + 1
-  return [...rest.slice(0, index), moving, ...rest.slice(index)]
-}
-
 function countDone(items: Item[]): number {
   return items.filter((item) => item.done).length
 }

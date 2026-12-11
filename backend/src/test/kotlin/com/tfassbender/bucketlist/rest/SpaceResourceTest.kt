@@ -169,4 +169,19 @@ class SpaceResourceTest {
         user.request().body(mapOf("name" to "x")).patch("/api/spaces/$personalId")
             .then().statusCode(400).body("code", equalTo("PERSONAL_SPACE"))
     }
+
+    @Test
+    fun `lists can be reordered within the space`() {
+        val user = registerUser()
+        val spaceId = createSpace(user, "Reihenfolge")
+        val first = createList(user, spaceId)
+        val second = createList(user, spaceId)
+
+        user.request().body(mapOf("afterListId" to null)).post("/api/spaces/$spaceId/lists/$second/reorder")
+            .then().statusCode(204)
+        user.request().get("/api/spaces/$spaceId").then().statusCode(200)
+            .body("lists.id", equalTo(listOf(second, first)))
+        registerUser().request().body(mapOf("afterListId" to null)).post("/api/spaces/$spaceId/lists/$first/reorder")
+            .then().statusCode(404)
+    }
 }

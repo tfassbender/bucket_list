@@ -12,7 +12,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-/** Drag-and-drop reordering by the handle: with the mouse on desktop, with a long press + touch move on mobile. */
+/** Drag-and-drop reordering of items and lists by the handle: with the mouse on desktop, with a long press + touch move on mobile. */
 class ReorderE2eTest extends E2eBase {
 
     /** dnd-kit's touch sensor activates after a 200 ms long press. */
@@ -31,17 +31,50 @@ class ReorderE2eTest extends E2eBase {
 
         Locator handle = itemRow(page, "Island").getByTestId("item-drag-handle");
         Locator target = itemRow(page, "Neuseeland");
+        drag(page, viewport, handle, target);
+
+        assertThat(byTestId(page, "item-title")).hasText(new String[] {"Japan", "Neuseeland", "Island"});
+        // The new order is stored on the server.
+        page.reload();
+        assertThat(byTestId(page, "item-title")).hasText(new String[] {"Japan", "Neuseeland", "Island"});
+    }
+
+    @ParameterizedTest
+    @EnumSource(Viewport.class)
+    void listsCanBeReorderedOnTheHomePage(Viewport viewport) {
+        Page page = newPage(viewport);
+        registerAndOpenHome(page);
+        for (String title : new String[] {"Reisen", "Essen", "Sport"}) {
+            createList(page, title);
+            byTestId(page, "back-button").click();
+        }
+        Locator titles = byTestId(page, "list-row-title");
+        assertThat(titles).hasText(new String[] {"Reisen", "Essen", "Sport"});
+
+        byTestId(page, "edit-toggle").click();
+        Locator handle = listRow(page, "Reisen").getByTestId("list-drag-handle");
+        drag(page, viewport, handle, listRow(page, "Sport"));
+        assertThat(titles).hasText(new String[] {"Essen", "Sport", "Reisen"});
+        byTestId(page, "edit-done").click();
+        assertThat(byTestId(page, "list-drag-handle")).hasCount(0);
+
+        page.reload();
+        assertThat(titles).hasText(new String[] {"Essen", "Sport", "Reisen"});
+    }
+
+    /** The edit-mode row of a list: the handle sits next to the card, so the card's parent is the row. */
+    private static Locator listRow(Page page, String title) {
+        return byTestId(page, "list-drag-handle").locator("..")
+                .filter(new Locator.FilterOptions().setHasText(title));
+    }
+
+    private static void drag(Page page, Viewport viewport, Locator handle, Locator target) {
         if (viewport.mobile) {
             touchDrag(page, handle, target);
         }
         else {
             mouseDrag(page, handle, target);
         }
-
-        assertThat(byTestId(page, "item-title")).hasText(new String[] {"Japan", "Neuseeland", "Island"});
-        // The new order is stored on the server.
-        page.reload();
-        assertThat(byTestId(page, "item-title")).hasText(new String[] {"Japan", "Neuseeland", "Island"});
     }
 
     private static void mouseDrag(Page page, Locator handle, Locator target) {

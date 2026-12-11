@@ -30,6 +30,8 @@ data class ListRequestDto(
 
 data class MoveListRequestDto(val targetSpaceId: String = "")
 
+data class ReorderListRequestDto(val afterListId: String? = null)
+
 data class ItemRequestDto(
     val baseVersion: Long? = null,
     val title: String = "",

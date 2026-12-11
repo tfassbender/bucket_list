@@ -98,6 +98,21 @@ data class Space(
         return copy(lists = lists.filterNot { it.id == listId })
     }
 
+    /**
+     * Moves [listId] directly after [afterListId], or to the top if it is `null`. Sent as intent, like
+     * moving an item, so a concurrent change by someone else isn't lost (doc/sync.md, "Reorder").
+     */
+    fun moveList(listId: ListId, afterListId: ListId?): Space {
+        val moved = list(listId)
+        if (afterListId == listId) return this
+        val rest = lists.filterNot { it.id == listId }
+        val insertAt = if (afterListId == null) 0 else rest.indexOfFirst { it.id == afterListId } + 1
+        if (insertAt == 0 && afterListId != null) {
+            throw SpaceException(SpaceError.LIST_NOT_FOUND, "No list ${afterListId.value} in space ${id.value}")
+        }
+        return copy(lists = rest.subList(0, insertAt) + moved + rest.subList(insertAt, rest.size))
+    }
+
     fun imageIds(): List<ImageId> = lists.flatMap { it.imageIds() }
 
     /** Every user referenced by this space, for resolving display names. */

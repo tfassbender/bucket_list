@@ -56,6 +56,9 @@ shown in the mockups come later.
    - **Lists as full-width rows**: the list's icon and color, title, a one-line description (cut off
      with an ellipsis), the done/total count and a thin progress line along the bottom edge. A dashed
      "new list" row at the end.
+   - **Edit mode for the order of the lists** (pen button next to "Listen", shown from two lists on;
+     closed with "Fertig"): drag handles next to the rows, as for items on the list page. The edit mode
+     belongs to the current space and ends when switching spaces.
    - **Recent activity** in this space: who added, checked off or created what.
 3. **List view** (mockup `mockup/list.html`): a compact list of items showing only the status, title,
    tags and the first image (if any). It has a tag filter and a collapsible "done" section. Tapping an

@@ -35,8 +35,18 @@
   margin: var(--space-2) 0 var(--space-5);
 }
 
+/* Section title with the sort button on the right. */
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  margin-bottom: var(--space-3);
+}
+
 .sectionHead {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   font-size: var(--font-sm);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -45,7 +55,7 @@
 
 .lists {
   list-style: none;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-2);
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -54,6 +64,7 @@
 
 .addRow {
   width: 100%;
+  margin-bottom: var(--space-6);
   display: flex;
   align-items: center;
   justify-content: center;

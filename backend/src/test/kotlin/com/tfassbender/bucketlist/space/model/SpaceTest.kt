@@ -81,4 +81,18 @@ class SpaceTest {
         assertEquals(SpaceError.INVALID_SPACE_NAME, assertThrows<SpaceException> { shared.rename("  ") }.error)
         assertEquals(SpaceError.INVALID_SPACE_NAME, assertThrows<SpaceException> { shared.rename("x".repeat(51)) }.error)
     }
+
+    @Test
+    fun `lists are moved after another list or to the top`() {
+        val space = listOf("a", "b", "c", "d").fold(shared) { acc, id ->
+            acc.addList(BucketList.create(ListId(id), ListFields(id, null, "plane", "sky"), TOBIAS, NOW))
+        }
+        fun Space.ids() = lists.map { it.id.value }
+
+        assertEquals(listOf("b", "c", "a", "d"), space.moveList(ListId("a"), ListId("c")).ids())
+        assertEquals(listOf("d", "a", "b", "c"), space.moveList(ListId("d"), null).ids())
+        assertEquals(space, space.moveList(ListId("b"), ListId("b")))
+        val missing = assertThrows<SpaceException> { space.moveList(ListId("a"), ListId("gone")) }
+        assertEquals(SpaceError.LIST_NOT_FOUND, missing.error)
+    }
 }

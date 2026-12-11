@@ -71,7 +71,8 @@ Some changes have one obvious result, so they are sent as **intent**, not as a f
 - **Delete**: deleting something already deleted is fine.
 - **Reorder**: send "move item X after item Y" (or to a position), never the whole order array.
   The server applies the move to its current order, so a concurrent add or reorder by the other person
-  isn't lost. A move of a deleted item returns 404, and the client refetches.
+  isn't lost. A move of a deleted item returns 404, and the client refetches. Lists in a space are
+  reordered the same way ("move list X after list Y").
 - **Add item**: always applies, and the new item gets version 1.
 - **Add / remove an image**: always applies and raises the item's version. A text edit sent with the
   old version then gets a 409, which the three-way merge resolves without a dialog, since the text
