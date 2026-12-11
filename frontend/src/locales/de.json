@@ -263,12 +263,12 @@
     "VERSION_CONFLICT": "Jemand anderes hat das gerade geändert.",
     "INVALID_SPACE_NAME": "Der Name muss 1 bis 50 Zeichen lang sein.",
     "INVALID_TITLE": "Bitte gib einen Titel ein (nicht zu lang).",
-    "INVALID_DESCRIPTION": "Die Beschreibung ist zu lang (höchstens 1000 Zeichen).",
+    "INVALID_DESCRIPTION": "Die Beschreibung ist zu lang (höchstens 2000 Zeichen).",
     "INVALID_ICON": "Bitte wähle ein Symbol aus.",
     "INVALID_COLOR": "Bitte wähle eine Farbe aus.",
-    "INVALID_NOTES": "Die Notizen sind zu lang (höchstens 5000 Zeichen).",
+    "INVALID_NOTES": "Die Notizen sind zu lang (höchstens 20.000 Zeichen).",
     "INVALID_TAGS": "Höchstens 10 Tags mit je höchstens 30 Zeichen.",
     "INVALID_LINK": "Der Link muss mit http:// oder https:// beginnen.",
-    "INVALID_LOCATION": "Der Ort ist zu lang (höchstens 200 Zeichen)."
+    "INVALID_LOCATION": "Der Ort ist zu lang (höchstens 1000 Zeichen)."
   }
 }

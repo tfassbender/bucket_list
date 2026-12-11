@@ -263,12 +263,12 @@
     "VERSION_CONFLICT": "Someone else just changed this.",
     "INVALID_SPACE_NAME": "The name must be 1 to 50 characters long.",
     "INVALID_TITLE": "Please enter a title (not too long).",
-    "INVALID_DESCRIPTION": "The description is too long (at most 1000 characters).",
+    "INVALID_DESCRIPTION": "The description is too long (at most 2000 characters).",
     "INVALID_ICON": "Please choose an icon.",
     "INVALID_COLOR": "Please choose a color.",
-    "INVALID_NOTES": "The notes are too long (at most 5000 characters).",
+    "INVALID_NOTES": "The notes are too long (at most 20,000 characters).",
     "INVALID_TAGS": "At most 10 tags, each at most 30 characters.",
     "INVALID_LINK": "The link must start with http:// or https://.",
-    "INVALID_LOCATION": "The location is too long (at most 200 characters)."
+    "INVALID_LOCATION": "The location is too long (at most 1000 characters)."
   }
 }

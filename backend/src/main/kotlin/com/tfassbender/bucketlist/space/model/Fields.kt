@@ -31,7 +31,7 @@ data class ListFields(
 
     companion object {
         const val MAX_TITLE = 100
-        const val MAX_DESCRIPTION = 1000
+        const val MAX_DESCRIPTION = 2000
     }
 }
 
@@ -72,11 +72,11 @@ data class ItemFields(
 
     companion object {
         const val MAX_TITLE = 200
-        const val MAX_NOTES = 5000
+        const val MAX_NOTES = 20000
         const val MAX_TAGS = 10
         const val MAX_TAG_LENGTH = 30
         const val MAX_LINK = 2000
-        const val MAX_LOCATION = 200
+        const val MAX_LOCATION = 1000
         private val LINK_PATTERN = Regex("^https?://\\S+$", RegexOption.IGNORE_CASE)
     }
 }

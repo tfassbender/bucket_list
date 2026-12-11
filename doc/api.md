@@ -121,13 +121,13 @@ exists returns 404 `ITEM_NOT_FOUND`; the client refetches.
 |---|---|---|
 | space name | 1 to 50 characters | `INVALID_SPACE_NAME` |
 | list title | 1 to 100 characters | `INVALID_TITLE` |
-| list description | at most 1000 characters | `INVALID_DESCRIPTION` |
+| list description | at most 2000 characters | `INVALID_DESCRIPTION` |
 | icon, color | from the sets above | `INVALID_ICON`, `INVALID_COLOR` |
 | item title | 1 to 200 characters | `INVALID_TITLE` |
-| notes | at most 5000 characters | `INVALID_NOTES` |
+| notes | at most 20000 characters | `INVALID_NOTES` |
 | tags | at most 10, each 1 to 30 characters, duplicates (ignoring case) removed | `INVALID_TAGS` |
 | link | `http://` or `https://`, at most 2000 characters | `INVALID_LINK` |
-| location | at most 200 characters | `INVALID_LOCATION` |
+| location | at most 1000 characters | `INVALID_LOCATION` |
 
 Other codes: `SPACE_NOT_FOUND`, `LIST_NOT_FOUND`, `ITEM_NOT_FOUND` (404); `INVITE_NOT_FOUND` (404,
 also for expired or used invites); `PERSONAL_SPACE` (400, the action isn't possible on a personal

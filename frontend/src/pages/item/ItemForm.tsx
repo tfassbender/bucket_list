@@ -33,13 +33,13 @@ export function ItemForm({ item, draft, onChange, onToggleDone, onDelete }: Item
         </div>
         <div className={ui.field}>
           <label className={ui.fieldLabel} htmlFor={`${id}-notes`}>{t('item.fields.notes')}</label>
-          <textarea id={`${id}-notes`} className={ui.input} value={draft.notes} maxLength={5000}
+          <textarea id={`${id}-notes`} className={ui.input} value={draft.notes} maxLength={20000}
             onChange={(event) => onChange('notes', event.target.value)} data-testid="item-form-notes" />
         </div>
         <div className={styles.twoCol}>
           <TextInput id={`${id}-date`} label={t('item.fields.targetDate')} type="date" value={draft.targetDate}
             onChange={(value) => onChange('targetDate', value)} testId="item-form-target-date" />
-          <TextInput id={`${id}-location`} label={t('item.fields.location')} value={draft.location} maxLength={200}
+          <TextInput id={`${id}-location`} label={t('item.fields.location')} value={draft.location} maxLength={1000}
             onChange={(value) => onChange('location', value)} testId="item-form-location" />
         </div>
         <TextInput id={`${id}-link`} label={t('item.fields.link')} type="url" value={draft.link} maxLength={2000}

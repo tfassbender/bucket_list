@@ -24,7 +24,7 @@ export function ListFieldsEditor({ value, onChange }: ListFieldsEditorProps) {
       </div>
       <div className={ui.field}>
         <label className={ui.fieldLabel} htmlFor={descriptionId}>{t('list.fields.description')}</label>
-        <textarea id={descriptionId} className={ui.input} value={value.description ?? ''} maxLength={1000}
+        <textarea id={descriptionId} className={ui.input} value={value.description ?? ''} maxLength={2000}
           onChange={(event) => onChange('description', event.target.value)} data-testid="list-form-description" />
       </div>
       <IconPicker icon={value.icon} onSelect={(icon) => onChange('icon', icon)} />

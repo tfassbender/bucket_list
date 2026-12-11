@@ -25,6 +25,8 @@ changes. Each decision is marked **Decided**, **Proposed** or **Open**.
 - `doc/api.md`: the REST contract (endpoints, DTOs, error codes, limits) shared by the SPA and the
   later Android app. Keep it in sync with the `rest` package.
 - `doc/milestones.md`: milestones and the agreed feature scope of milestone 1.
+- `doc/data_model.md`: Mermaid diagrams of the implemented domain model and its JSON file layout. Keep it
+  in sync with the `model` packages.
 - `doc/design.md`: domain model, screens, UX principles, image storage and REST API sketch (draft).
 - `doc/ideas.md`: loose feature ideas (item/list details, reordering, images, …). These are **not
   requirements yet**; don't implement them until they've been refined into `design.md`.
