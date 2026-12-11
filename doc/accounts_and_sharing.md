@@ -92,6 +92,7 @@ with a hexagonal layout. Take the code over and adapt it (package names, config 
 Deleting a list, an item or a space (by leaving it as the last member) asks for **confirmation** in a
 dialog. There is no trash and no undo.
 
-### Open questions
+### Members per space (Decided)
 
-- Is there a cap on how many members a space can have?
+There is no limit on the number of members of a space.
+

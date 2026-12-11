@@ -36,6 +36,52 @@ class SharingE2eTest extends E2eBase {
 
     @ParameterizedTest
     @EnumSource(Viewport.class)
+    void aBannerShowsWhatTheOtherUserChangedMeanwhile(Viewport viewport) {
+        Page tobias = newPage(viewport);
+        registerAndOpenHome(tobias);
+        createSpace(tobias, "Wir");
+        createList(tobias, "Ideen");
+        String listUrl = tobias.url();
+        byTestId(tobias, "edit-toggle").click();
+        quickAdd(tobias, "Kochkurs", "Segeln");
+        byTestId(tobias, "edit-done").click();
+        Page eva = registerAndJoin(viewport, createInviteLink(tobias), "Wir");
+
+        // Tobias has the list cached, then leaves it while Eva changes it.
+        tobias.navigate(listUrl);
+        assertThat(itemRow(tobias, "Kochkurs")).isVisible();
+        byTestId(tobias, "back-button").click();
+        eva.navigate(listUrl);
+        itemRow(eva, "Kochkurs").getByTestId("item-checkbox").click();
+        assertThat(itemRow(eva, "Kochkurs")).isHidden(); // moved into the collapsed "done" section
+        byTestId(eva, "edit-toggle").click();
+        quickAdd(eva, "Tanzen");
+
+        // Coming back (in-app, so the old list is cached) shows the banner and highlights the changes.
+        byTestId(tobias, "list-row").first().click();
+        assertThat(byTestId(tobias, "changed-banner")).isVisible();
+        assertThat(itemRow(tobias, "Tanzen")).hasAttribute("data-changed", "true");
+        assertThat(itemRow(tobias, "Segeln")).not().hasAttribute("data-changed", "true");
+        byTestId(tobias, "done-section-toggle").click();
+        assertThat(itemRow(tobias, "Kochkurs")).hasAttribute("data-changed", "true");
+        byTestId(tobias, "changed-banner-dismiss").click();
+        assertThat(byTestId(tobias, "changed-banner")).isHidden();
+        assertThat(itemRow(tobias, "Tanzen")).not().hasAttribute("data-changed", "true");
+
+        // Tobias' own changes don't trigger it.
+        byTestId(tobias, "edit-toggle").click();
+        quickAdd(tobias, "Klettern");
+        byTestId(tobias, "edit-done").click();
+        byTestId(tobias, "back-button").click();
+        // Wait for the list refetch, so the check below isn't done before the banner could appear.
+        tobias.waitForResponse(response -> response.url().endsWith(listApiPath(listUrl)),
+                () -> byTestId(tobias, "list-row").first().click());
+        assertThat(itemRow(tobias, "Klettern")).isVisible();
+        assertThat(byTestId(tobias, "changed-banner")).isHidden();
+    }
+
+    @ParameterizedTest
+    @EnumSource(Viewport.class)
     void changesOfTheOtherUserAppearAfterReturningToThePage(Viewport viewport) {
         Page tobias = newPage(viewport);
         registerAndOpenHome(tobias);
@@ -52,5 +98,10 @@ class SharingE2eTest extends E2eBase {
 
         tobias.navigate(listUrl);
         assertThat(itemRow(tobias, "Kochkurs")).isVisible();
+    }
+
+    /** The API path of a list page URL, e.g. /spaces/s/lists/l → /api/spaces/s/lists/l. */
+    private static String listApiPath(String listUrl) {
+        return "/api" + listUrl.substring(listUrl.indexOf("/spaces/"));
     }
 }

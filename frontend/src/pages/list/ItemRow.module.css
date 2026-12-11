@@ -27,6 +27,12 @@
   text-decoration: none;
 }
 
+/* Changed by someone else since the last visit: same sky tone as the banner. */
+.changed {
+  border-color: var(--c-sky);
+  box-shadow: 0 0 0 var(--size-line) var(--c-sky);
+}
+
 .dragging {
   position: relative;
   z-index: 2;

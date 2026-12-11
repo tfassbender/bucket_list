@@ -18,7 +18,8 @@ cd frontend && npm test            # frontend tests
 
 ## Production configuration
 
-`./gradlew :backend:quarkusBuild` builds `backend/build/quarkus-app/quarkus-run.jar`, which also serves the
+`./gradlew :backend:quarkusBuild` builds the standard Quarkus layout in `backend/build/quarkus-app/` (deploy the whole
+folder, start it with `java -jar quarkus-run.jar`), which also serves the
 SPA. Everything environment-specific is configurable; put the overrides into `config/application.properties`
 next to the working directory of the JAR (gitignored as `backend/config/application.properties`), or pass
 them as environment variables / `-D` system properties.

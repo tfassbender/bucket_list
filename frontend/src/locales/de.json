@@ -305,5 +305,18 @@
     "IMAGE_TOO_LARGE": "Das Bild ist zu groß.",
     "TOO_MANY_IMAGES": "Dieser Eintrag hat schon die maximale Anzahl an Bildern.",
     "IMAGE_UNREADABLE": "Dieses Bild konnte nicht gelesen werden. Versuche es mit einem JPEG oder PNG."
+  },
+  "sync": {
+    "changedBy": {
+      "list_one": "{{names}} hat diese Liste inzwischen geändert.",
+      "list_other": "{{names}} haben diese Liste inzwischen geändert.",
+      "item_one": "{{names}} hat diesen Eintrag inzwischen geändert.",
+      "item_other": "{{names}} haben diesen Eintrag inzwischen geändert."
+    },
+    "changed": {
+      "list": "Diese Liste wurde inzwischen geändert.",
+      "item": "Dieser Eintrag wurde inzwischen geändert."
+    },
+    "dismiss": "Hinweis schließen"
   }
 }

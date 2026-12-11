@@ -13,14 +13,14 @@ a final OK) or **Open** (not decided yet, don't hard-code).
 | Storage | File-based JSON + plain image files, **no database** | Decided |
 | Auth | Email + password, BCrypt, HS256 JWT, as in `../mr_right_puzzle` / `../avalons_final_stand` | Decided |
 | Sharing | Shared spaces (see [accounts_and_sharing.md](accounts_and_sharing.md)) | Decided |
-| Realtime | **No live updates.** Refetch when the page is entered; optimistic locking against lost updates (see [sync.md](sync.md)) | Decided (details Proposed) |
+| Realtime | **No live updates.** Refetch when the page is entered; optimistic locking against lost updates (see [sync.md](sync.md)) | Decided |
 | i18n | Translation files; **German is the default**, English second, more languages possible later | Decided (library Proposed) |
 | Platform | Works on desktop, **optimized for mobile** | Decided |
 | Repo layout | One Gradle project with the modules `backend` / `frontend` / `e2e`, like the siblings; the Android app lives in `android/` as a separate Gradle build in the same repo | Decided |
 | Backend structure | Packages by feature, loosely hexagonal, guarded by a few ArchUnit tests | Decided |
 | Testing | JUnit 5 + RestAssured, ArchUnit, Vitest, Playwright (Java) | Decided |
 | Android app | Native Kotlin app, second client of the same REST API and login (see [below](#android-app-decided-stack-proposed)) | Decided (stack Proposed) |
-| Deployment | Single Quarkus JAR that also serves the built SPA | Proposed |
+| Deployment | Standard Quarkus build (`backend/build/quarkus-app/`, started with `quarkus-run.jar`) that also serves the built SPA | Decided |
 | Hosting / domain / SMTP | Handled by the owner outside this repo | — |
 | Milestones | **1: web app** (backend + SPA). **2: Android app.** Scope in [milestones.md](milestones.md) | Decided |
 
@@ -46,7 +46,7 @@ One Gradle project (Kotlin DSL), shaped like `../mr_right_puzzle` and `../avalon
 ```
 bucket_list/
 ├── backend/    Quarkus + Kotlin
-├── frontend/   React + Vite (npm, wrapped by Gradle tasks); the build output goes into the backend JAR
+├── frontend/   React + Vite (npm, wrapped by Gradle tasks); the build output is served by the backend
 ├── e2e/        Playwright (Java/Kotlin) tests against running dev servers
 ├── android/    Android app (milestone 2), a separate Gradle build, see below
 └── doc/        decision documents

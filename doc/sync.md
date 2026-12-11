@@ -7,7 +7,7 @@ need two things:
 2. **Don't overwrite**: a save based on stale data must not silently replace a newer change.
 
 References: `../todo_organizer_2` (commit `e64b9af`, "reload the current file when the tab becomes
-visible") and `../mr_right_puzzle/doc/architecture.md` (section "Saving & Sync"). Status: **Proposed**.
+visible") and `../mr_right_puzzle/doc/architecture.md` (section "Saving & Sync"). Status: **Decided**.
 
 ## 1. Pulling changes
 
@@ -89,9 +89,15 @@ The Android app (milestone 2) follows the same rules as the web app; only the tr
 - **Unsaved input** in edit screens is never overwritten by a refetch.
 - **Version numbers, 409 handling and intent operations** are exactly as described above; the API is the same.
 
-## Open questions
+## Changed-meanwhile banner (Decided)
 
-- Should a "this list changed meanwhile" banner show up after a refetch brings in changes from the
-  other person?
-- Should there be an offline mode with a local queue of changes (IndexedDB, as in `mr_right_puzzle`),
-  or is "requires a connection, retry on reconnect" enough for the first version?
+When a refetch brings in changes **by someone else** to the list or item that is open, a banner names
+who changed it ("Eva hat diese Liste inzwischen geändert"), and the changed or new items are highlighted
+until the banner is closed or the page is left. Only refetches count: the data before the fetch is
+compared with the result, so the user's own (optimistic) changes never trigger it. Changes by the same
+account on another device don't count either.
+
+## No offline mode (Decided)
+
+The app needs a connection. Failed requests show an error, and data is refetched when the network comes
+back; there is no local queue of changes.

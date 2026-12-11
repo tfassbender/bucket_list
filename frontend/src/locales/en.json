@@ -305,5 +305,18 @@
     "IMAGE_TOO_LARGE": "The image is too large.",
     "TOO_MANY_IMAGES": "This entry already has the maximum number of photos.",
     "IMAGE_UNREADABLE": "This image could not be read. Try a JPEG or PNG."
+  },
+  "sync": {
+    "changedBy": {
+      "list_one": "{{names}} changed this list in the meantime.",
+      "list_other": "{{names}} changed this list in the meantime.",
+      "item_one": "{{names}} changed this entry in the meantime.",
+      "item_other": "{{names}} changed this entry in the meantime."
+    },
+    "changed": {
+      "list": "This list was changed in the meantime.",
+      "item": "This entry was changed in the meantime."
+    },
+    "dismiss": "Dismiss notice"
   }
 }

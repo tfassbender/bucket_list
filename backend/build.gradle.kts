@@ -65,7 +65,7 @@ tasks.named("processResources") {
     mustRunAfter(":buildFrontend")
 }
 
-// The packaged JAR is the deliverable and serves the SPA, so packaging always builds the current frontend.
+// The Quarkus build (build/quarkus-app/) is the deliverable and serves the SPA, so packaging always builds the current frontend.
 tasks.named("quarkusBuild") {
     dependsOn(":buildFrontend")
 }

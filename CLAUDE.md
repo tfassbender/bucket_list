@@ -105,7 +105,7 @@ Next to this repo in `D:\intelliJ_workspace\` are related projects. Never modify
 | Frontend type check + build | `cd frontend && npm run build` |
 | E2E tests (both dev servers running) | `./gradlew :e2e:e2eTest` (once: `./gradlew :e2e:installBrowsers`) |
 | Start both dev servers in new windows | `./gradlew :e2e:startE2eServers` |
-| Production JAR incl. SPA | `./gradlew :backend:quarkusBuild` |
+| Production build incl. SPA (`backend/build/quarkus-app/`) | `./gradlew :backend:quarkusBuild` |
 
 Dev data lives in `backend/data/` (gitignored); test data in `backend/build/test-data/`.
 

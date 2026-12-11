@@ -43,7 +43,7 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 - Refetch on page enter / tab visible, optimistic locking with 409 handling ([sync.md](sync.md)).
 - German (default) and English, dark theme, mobile-first.
 - Theme setting per account: same as device, dark or light ([design.md](design.md#ux-principles)).
-- Deployable as a single Quarkus JAR that serves the SPA.
+- Deployable as a standard Quarkus build (`backend/build/quarkus-app/`) that also serves the SPA.
 - Tests: unit + REST tests in the backend, Vitest in the frontend, Playwright e2e for the main flows
   (register, create list, add/check off item, invite and join a shared space).
 

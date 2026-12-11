@@ -15,17 +15,20 @@ interface ItemRowProps {
   onToggleDone: () => void
   onDelete: () => void
   drag?: DragProps
+  /** Changed by someone else meanwhile (doc/sync.md, "Changed-meanwhile banner"). */
+  changed?: boolean
 }
 
 /**
  * Read-only: check button and a link to the item page. Checking off is allowed outside edit mode because
  * it is the most frequent action on the phone. Edit mode adds the drag handle and delete.
  */
-export function ItemRow({ item, href, editing, onToggleDone, onDelete, drag }: ItemRowProps) {
+export function ItemRow({ item, href, editing, onToggleDone, onDelete, drag, changed = false }: ItemRowProps) {
   const { t } = useTranslation()
-  const className = [styles.item, item.done && styles.done, drag?.dragging && styles.dragging].filter(Boolean).join(' ')
+  const className = [styles.item, item.done && styles.done, changed && styles.changed, drag?.dragging && styles.dragging]
+    .filter(Boolean).join(' ')
   return (
-    <div className={className} data-testid="item-row" data-item-id={item.id}>
+    <div className={className} data-testid="item-row" data-item-id={item.id} data-changed={changed || undefined}>
       {editing && drag && (
         <button type="button" ref={drag.handleRef} className={styles.handle} {...drag.handleProps}
           aria-label={t('item.dragHandle', { title: item.title })} data-testid="item-drag-handle">

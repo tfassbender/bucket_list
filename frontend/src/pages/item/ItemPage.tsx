@@ -6,6 +6,8 @@ import { isApiError } from '../../api/client'
 import { queryKeys } from '../../api/queryKeys'
 import { itemsApi } from '../../api/spaces'
 import type { ItemDetail } from '../../api/types'
+import { useAuth } from '../../auth/AuthContext'
+import { ChangedBanner } from '../../components/ChangedBanner'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ConflictDialog } from '../../components/ConflictDialog'
 import { ErrorMessage } from '../../components/ErrorMessage'
@@ -15,6 +17,8 @@ import { SaveStatus } from '../../components/SaveStatus'
 import ui from '../../components/ui.module.css'
 import { opensInEditMode } from '../../lib/editState'
 import { colorVar } from '../../lib/listStyle'
+import { hasChanges, itemChanges } from '../../sync/changes'
+import { useChangesByOthers } from '../../sync/useChangesByOthers'
 import { ItemForm } from './ItemForm'
 import { ItemGallery } from './ItemGallery'
 import { ItemTopBar } from './ItemTopBar'
@@ -24,20 +28,28 @@ import styles from './ItemPage.module.css'
 
 export function ItemPage() {
   const { spaceId = '', listId = '', itemId = '' } = useParams()
+  const { me } = useAuth()
   const query = useQuery({
     queryKey: queryKeys.item(spaceId, listId, itemId),
     queryFn: () => itemsApi.get(spaceId, listId, itemId),
   })
+  const changesByOthers = useChangesByOthers(query.data, query.isFetching,
+    (before, after) => itemChanges(before.item, after.item, me?.userId ?? ''))
   if (isApiError(query.error, 404)) {
     const backTo = query.error.code === 'ITEM_NOT_FOUND' ? `/spaces/${spaceId}/lists/${listId}` : '/'
     return <NotFoundNotice error={query.error} backTo={backTo} />
   }
   if (query.error) return <main className={ui.page}><ErrorMessage error={query.error} /></main>
   if (!query.data) return <Loading />
-  return <ItemScreen key={query.data.item.id} detail={query.data} />
+  return <ItemScreen key={query.data.item.id} detail={query.data} changesByOthers={changesByOthers} />
 }
 
-function ItemScreen({ detail }: { detail: ItemDetail }) {
+interface ItemScreenProps {
+  detail: ItemDetail
+  changesByOthers: ReturnType<typeof useChangesByOthers>
+}
+
+function ItemScreen({ detail, changesByOthers }: ItemScreenProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
@@ -75,6 +87,10 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
         </div>
       )}
       <ErrorMessage error={error ?? editor.error} />
+      {hasChanges(changesByOthers.changes) && (
+        <ChangedBanner changes={changesByOthers.changes} people={detail.people} subject="item"
+          onDismiss={changesByOthers.dismiss} />
+      )}
       {editing ? (
         <ItemForm item={item} draft={editor.draft} onChange={editor.update} onDelete={() => setConfirmDelete(true)}
           selectTitle={selectTitle} gallery={gallery}

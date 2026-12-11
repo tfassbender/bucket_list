@@ -15,8 +15,15 @@ import { useItemActions } from './useItemActions'
 import listStyles from './ItemList.module.css'
 import styles from './ListPage.module.css'
 
+interface ListBodyProps {
+  detail: ListDetail
+  editing: boolean
+  /** Items someone else changed since the user last saw the list; highlighted until the banner is closed. */
+  changedIds: string[]
+}
+
 /** Progress, quick add, tag filter, the open items and the collapsible done section. */
-export function ListBody({ detail, editing }: { detail: ListDetail; editing: boolean }) {
+export function ListBody({ detail, editing, changedIds }: ListBodyProps) {
   const { t } = useTranslation()
   const { spaceId, list } = detail
   const navigate = useNavigate()
@@ -39,7 +46,7 @@ export function ListBody({ detail, editing }: { detail: ListDetail; editing: boo
   }
 
   const renderItem = (item: Item, drag?: DragProps) => (
-    <ItemRow item={item} href={itemPath(item.id)} editing={editing} drag={drag}
+    <ItemRow item={item} href={itemPath(item.id)} editing={editing} drag={drag} changed={changedIds.includes(item.id)}
       onToggleDone={() => report(actions.setDone(item, !item.done))} onDelete={() => setToDelete(item)} />
   )
   // Reordering a filtered view would be ambiguous, so drag handles only appear on the unfiltered list.
