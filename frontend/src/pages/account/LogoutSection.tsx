@@ -27,7 +27,7 @@ export function LogoutSection() {
       <button type="button" className={ui.danger} onClick={() => setConfirmAll(true)} data-testid="logout-all-button">
         <Icon name="shield-halved" /> {t('account.logoutAll')}
       </button>
-      {loggedOutOthers && <span className={ui.muted} role="status">{t('account.loggedOutOthers')}</span>}
+      {loggedOutOthers && <span className={ui.muted} role="status" data-testid="logout-all-done">{t('account.loggedOutOthers')}</span>}
       {confirmAll && (
         <ConfirmDialog title={t('account.logoutAll')} message={t('account.logoutAllMessage')}
           confirmLabel={t('account.logoutAllConfirm')} onConfirm={logoutAll} onClose={() => setConfirmAll(false)} />

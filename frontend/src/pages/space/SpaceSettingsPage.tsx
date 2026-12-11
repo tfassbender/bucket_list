@@ -59,7 +59,8 @@ function MembersSection({ space }: { space: SpaceDetail }) {
       <h2 className={ui.sectionTitle}>{t('space.members', { count: space.members.length })}</h2>
       <ul className={styles.members}>
         {space.members.map((member) => (
-          <li key={member.userId} className={styles.member} data-testid="member-row">
+          <li key={member.userId} className={styles.member} data-testid="member-row"
+            data-role={member.role}>
             <Avatar userId={member.userId} name={member.displayName} />
             <span className={styles.memberName}>
               {member.displayName} {member.userId === me?.userId && t('space.you')}

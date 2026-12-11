@@ -105,9 +105,13 @@ abstract class E2eBase {
     }
 
     static void logIn(Page page, String name) {
+        logIn(page, name, PASSWORD);
+    }
+
+    static void logIn(Page page, String name, String password) {
         page.navigate(BASE_URL + "/login");
         byTestId(page, "login-email").fill(name + "@example.com");
-        byTestId(page, "login-password").fill(PASSWORD);
+        byTestId(page, "login-password").fill(password);
         byTestId(page, "login-submit").click();
         assertThat(byTestId(page, "space-switcher")).isVisible();
     }
@@ -147,5 +151,35 @@ abstract class E2eBase {
         byTestId(page, "create-space-name").fill(name);
         byTestId(page, "create-space-submit").click();
         assertThat(byTestId(page, "current-space-name")).hasText(name);
+    }
+
+    /** Opens the settings of the current space (from the home page). */
+    static void openSpaceSettings(Page page) {
+        page.navigate(BASE_URL + "/");
+        byTestId(page, "space-switcher").click();
+        byTestId(page, "space-settings-button").click();
+    }
+
+    /** Opens the space settings of the current space and creates an invite link. */
+    static String createInviteLink(Page page) {
+        openSpaceSettings(page);
+        byTestId(page, "create-invite-button").click();
+        assertThat(byTestId(page, "invite-link")).not().hasValue("");
+        return byTestId(page, "invite-link").inputValue();
+    }
+
+    /** Registers a second user in a new browser context and lets them join through the invite link. */
+    Page registerAndJoin(Viewport viewport, String inviteLink, String spaceName) {
+        Page page = newPage(viewport);
+        registerAndOpenHome(page);
+        page.navigate(inviteLink);
+        byTestId(page, "invite-accept").click();
+        assertThat(byTestId(page, "current-space-name")).hasText(spaceName);
+        return page;
+    }
+
+    /** The space options in the (open) space switcher with the given name. */
+    static Locator spaceOption(Page page, String name) {
+        return byTestId(page, "space-option").filter(new Locator.FilterOptions().setHasText(name));
     }
 }
