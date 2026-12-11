@@ -8,8 +8,8 @@ A small web app for maintaining bucket lists, built so that the owner and their 
 others later) can work on lists together. Accounts are isolated by default; content is only visible to
 members of the **space** it belongs to (see `doc/accounts_and_sharing.md`).
 
-**Status: milestone 1 (web app) in progress.** Backend, frontend and e2e modules are scaffolded; the
-REST contract is `doc/api.md`.
+**Status: milestone 1 (web app) done** (2026-12-11). Next is milestone 2, the Android app, starting with
+confirming its proposed stack in `doc/tech_stack.md`. The REST contract is `doc/api.md`.
 
 ## Documentation (`doc/`)
 
@@ -43,7 +43,7 @@ first, then update the doc.
 ## Decided so far
 
 - **Backend:** Quarkus + Kotlin, Gradle Kotlin DSL, JVM 21. Base package `com.tfassbender.bucketlist`.
-  Ports: backend 4721, Vite 5175 (siblings use 4711 to 4720 and 5174).
+  Ports: backend 4724, Vite 5175 (siblings use 4711 to 4720 and 5174).
 - **Frontend:** React + TypeScript + Vite + React Router, built as a static SPA served by Quarkus. Other
   frontend libraries (data fetching, drag-and-drop, i18n, …) are only candidates; decide them when the
   feature needs them.
@@ -65,7 +65,7 @@ first, then update the doc.
   not a git submodule), so the Quarkus-pinned Kotlin version and the Android toolchain stay independent.
 - **Android app:** native Kotlin app, a second client of the same REST API and login. Token in
   DataStore, encrypted with an Android Keystore key (Tink). de/en via string resources. Built in
-  **milestone 2**; don't start it before the web app (milestone 1) is done.
+  **milestone 2** (milestone 1 is done).
 - **Backend structure:** packages by feature (`auth`, `space`, `image`, plus `storage` and `rest`),
   loosely hexagonal. Each feature's `model` subpackage is pure Kotlin (no Quarkus, Jakarta, Jackson or
   file I/O); only `rest` knows HTTP. A small ArchUnit `ArchitectureTest` enforces this (rules in
@@ -98,7 +98,7 @@ Next to this repo in `D:\intelliJ_workspace\` are related projects. Never modify
 
 | Task | Command |
 |---|---|
-| Backend dev server (port 4721, email disabled) | `./gradlew :backend:quarkusDev` |
+| Backend dev server (port 4724, email disabled) | `./gradlew :backend:quarkusDev` |
 | Frontend dev server (port 5175, proxies `/api`) | `cd frontend && npm run dev` (or `./gradlew :frontend:npmDev`) |
 | Backend tests (unit, REST, ArchUnit) | `./gradlew :backend:test` |
 | Frontend tests (Vitest) | `cd frontend && npm test` |

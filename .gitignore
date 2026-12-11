@@ -16,6 +16,9 @@ build/
 backend/.quarkus/
 # Local config override with production secrets
 backend/config/application.properties
+/application.properties
+/jwt.jwk
+/config/
 # Built SPA copied into the backend
 backend/src/main/resources/META-INF/resources/
 

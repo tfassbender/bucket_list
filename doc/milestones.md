@@ -4,11 +4,13 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 
 | Milestone | Content | Status |
 |---|---|---|
-| 1 | Web app: backend + SPA | Decided (scope below) |
+| 1 | Web app: backend + SPA | **Done** (2026-12-11; scope below) |
 | 2 | Android app, using the same REST API (see [tech_stack.md](tech_stack.md#android-app-decided-stack-proposed)) | Decided |
 | later | The items under "Not in milestone 1" | Open |
 
-## Milestone 1: web app (Decided)
+## Milestone 1: web app (Done)
+
+Completed on 2026-12-11. The production test happens after the first deployment.
 
 ### Accounts
 - Register, log in, log out (see [accounts_and_sharing.md](accounts_and_sharing.md)).

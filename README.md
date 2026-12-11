@@ -4,12 +4,12 @@ A small web app for keeping bucket lists and working on them together, for examp
 Lists live in **spaces**: everyone has a private personal space and can invite others into a shared
 space, where all members see and edit the same lists. It works on desktop and is optimized for mobile.
 
-> **Status:** milestone 1 (web app) in progress. The decisions are documented in [`doc/`](doc/).
+> **Status:** milestone 1 (web app) done; next is milestone 2 (Android app). The decisions are documented in [`doc/`](doc/).
 
 ## Development
 
 ```
-./gradlew :backend:quarkusDev      # backend on http://localhost:4721
+./gradlew :backend:quarkusDev      # backend on http://localhost:4724
 cd frontend && npm run dev         # SPA on http://localhost:5175
 ./gradlew :backend:test            # backend tests
 cd frontend && npm test            # frontend tests
@@ -35,7 +35,7 @@ them as environment variables / `-D` system properties.
 | `bucketlist.auth.email-disabled` | `true` skips email verification (default `false` in production) |
 | `bucketlist.invites.ttl-days` | How long invite links stay valid (default 7) |
 | `bucketlist.images.signing-key` | Secret for signing image URLs; if unset, a random key per start (issued image URLs then expire on restart) |
-| `quarkus.http.port` | HTTP port (default 4721) |
+| `quarkus.http.port` | HTTP port (default 4724) |
 
 ## Tech stack
 

@@ -14,7 +14,7 @@ a final OK) or **Open** (not decided yet, don't hard-code).
 | Auth | Email + password, BCrypt, HS256 JWT, as in `../mr_right_puzzle` / `../avalons_final_stand` | Decided |
 | Sharing | Shared spaces (see [accounts_and_sharing.md](accounts_and_sharing.md)) | Decided |
 | Realtime | **No live updates.** Refetch when the page is entered; optimistic locking against lost updates (see [sync.md](sync.md)) | Decided |
-| i18n | Translation files; **German is the default**, English second, more languages possible later | Decided (library Proposed) |
+| i18n | Translation files with react-i18next; **German is the default**, English second, more languages possible later | Decided |
 | Platform | Works on desktop, **optimized for mobile** | Decided |
 | Repo layout | One Gradle project with the modules `backend` / `frontend` / `e2e`, like the siblings; the Android app lives in `android/` as a separate Gradle build in the same repo | Decided |
 | Backend structure | Packages by feature, loosely hexagonal, guarded by a few ArchUnit tests | Decided |
@@ -34,7 +34,7 @@ a final OK) or **Open** (not decided yet, don't hard-code).
 - Scaffold with `quarkus create app --kotlin --gradle-kotlin-dsl` or code.quarkus.io; don't write the
   build files by hand.
 - Base package: `com.tfassbender.bucketlist`.
-- Ports: backend **4721**, Vite dev server **5175**, which proxies `/api` to the backend. Siblings
+- Ports: backend **4724**, Vite dev server **5175**, which proxies `/api` to the backend. Siblings
   already use 4711 to 4720, and `mr_right_puzzle` uses 5174.
 - The backend sends **language-neutral data**: error *codes*, not texts. All texts are rendered by the
   frontend, so a backend error code `X` maps to a message key such as `error.X`.

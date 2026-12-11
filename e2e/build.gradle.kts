@@ -28,7 +28,7 @@ tasks.test {
     outputs.upToDateWhen { false }
     // Default: headless. Pass -Pheadless=false to watch the browser.
     systemProperty("playwright.headless", findProperty("headless")?.toString() ?: "true")
-    // Frontend under test (Vite dev server by default, which proxies /api to the backend on 4721).
+    // Frontend under test (Vite dev server by default, which proxies /api to the backend on 4724).
     systemProperty("bucketlist.e2e.base-url", findProperty("baseUrl")?.toString() ?: "http://localhost:5175")
     // Browsers are installed explicitly with installBrowsers.
     environment("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1")
@@ -36,7 +36,7 @@ tasks.test {
 
 tasks.register("e2eTest") {
     group = "e2e"
-    description = "Run e2e tests (requires backend on :4721 and frontend dev server on :5175)"
+    description = "Run e2e tests (requires backend on :4724 and frontend dev server on :5175)"
     dependsOn("test")
 }
 
