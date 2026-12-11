@@ -1,0 +1,152 @@
+/* Thumbnail grid: 3 columns on the phone, 4 on desktop (as in mockup/item.html). */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-elevated-2);
+}
+
+.thumbButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+/* Square tiles: the photo is cropped to fill them; the lightbox shows it uncropped. */
+.thumbImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Round dark buttons on top of photos (remove, lightbox controls). */
+.overlayButton {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--overlay-control);
+  color: var(--overlay-text);
+}
+
+.remove {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  width: var(--size-check);
+  height: var(--size-check);
+  font-size: var(--font-xs);
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  border: var(--size-line-thick) dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  text-align: center;
+  cursor: pointer;
+}
+
+.add :global(.fa-camera) {
+  font-size: var(--font-lg);
+}
+
+/* Focus ring for keyboard users, since the real input is visually hidden. */
+.add:focus-within {
+  outline: var(--size-line-thick) solid var(--accent);
+}
+
+.pending .thumbImage {
+  opacity: 0.45;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--overlay-text);
+  font-size: var(--font-lg);
+}
+
+.pendingError {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: var(--space-2);
+  background: var(--overlay-control);
+  color: var(--overlay-text);
+  font-size: var(--font-xs);
+}
+
+/* ---- Lightbox ------------------------------------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--overlay);
+  color: var(--overlay-text);
+}
+
+.lightboxImage {
+  max-width: min(100%, var(--size-lightbox));
+  max-height: 75vh;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  /* Horizontal swipes switch images; vertical gestures stay with the browser (pinch zoom, scrolling). */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.lightboxBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: min(100%, var(--size-lightbox));
+  font-size: var(--font-sm);
+}
+
+.lightboxNav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

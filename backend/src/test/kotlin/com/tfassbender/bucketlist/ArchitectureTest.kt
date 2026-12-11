@@ -33,7 +33,7 @@ class ArchitectureTest {
 
     @Test
     fun `features and storage don't depend on rest`() {
-        noClasses().that().resideInAnyPackage("..auth..", "..space..", "..storage..")
+        noClasses().that().resideInAnyPackage("..auth..", "..space..", "..image..", "..storage..")
             .should().dependOnClassesThat().resideInAPackage("..rest..")
             .check(productionClasses)
     }
@@ -48,7 +48,7 @@ class ArchitectureTest {
     @Test
     fun `storage doesn't depend on features`() {
         noClasses().that().resideInAPackage("..storage..")
-            .should().dependOnClassesThat().resideInAnyPackage("..auth..", "..space..")
+            .should().dependOnClassesThat().resideInAnyPackage("..auth..", "..space..", "..image..")
             .check(productionClasses)
     }
 }

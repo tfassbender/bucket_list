@@ -14,7 +14,8 @@
     "save": "Save",
     "saved": "Saved",
     "saving": "Saving …",
-    "someone": "Someone"
+    "someone": "Someone",
+    "close": "Close"
   },
   "auth": {
     "email": "Email",
@@ -209,6 +210,24 @@
       "targetDate": "Target date",
       "location": "Location",
       "link": "Link"
+    },
+    "images": {
+      "title": "Photos",
+      "titleWithCount": "Photos ({{count}})",
+      "add": "Add photos",
+      "open": "Enlarge photo {{n}}",
+      "alt": "Photo {{n}}",
+      "remove": "Remove photo",
+      "removeTitle": "Delete photo?",
+      "removeMessage": "The photo is deleted for everyone in this space.",
+      "uploading": "Uploading …",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{{n}} / {{total}} · by {{name}}",
+      "rowCount_one": "{{count}} photo",
+      "rowCount_other": "{{count}} photos",
+      "limit": "At most {{max}} photos per entry."
     }
   },
   "conflict": {
@@ -278,6 +297,10 @@
     "INVALID_NOTES": "The notes are too long (at most 20,000 characters).",
     "INVALID_TAGS": "At most 10 tags, each at most 30 characters.",
     "INVALID_LINK": "The link must start with http:// or https://.",
-    "INVALID_LOCATION": "The location is too long (at most 1000 characters)."
+    "INVALID_LOCATION": "The location is too long (at most 1000 characters).",
+    "INVALID_IMAGE": "This file is not a valid image.",
+    "IMAGE_TOO_LARGE": "The image is too large.",
+    "TOO_MANY_IMAGES": "This entry already has the maximum number of photos.",
+    "IMAGE_UNREADABLE": "This image could not be read. Try a JPEG or PNG."
   }
 }

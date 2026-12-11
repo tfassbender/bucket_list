@@ -10,3 +10,6 @@ value class ListId(val value: String)
 
 @JvmInline
 value class ItemId(val value: String)
+
+@JvmInline
+value class ImageId(val value: String)

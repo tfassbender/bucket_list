@@ -1,9 +1,15 @@
 package com.tfassbender.bucketlist.space
 
+import com.tfassbender.bucketlist.image.ImageStore
+import com.tfassbender.bucketlist.image.model.ImageError
+import com.tfassbender.bucketlist.image.model.ImageException
+import com.tfassbender.bucketlist.image.model.ImageSize
+import com.tfassbender.bucketlist.space.model.Item
 import com.tfassbender.bucketlist.space.model.EVA
 import com.tfassbender.bucketlist.space.model.ItemFields
 import com.tfassbender.bucketlist.space.model.ItemId
 import com.tfassbender.bucketlist.space.model.ListFields
+import com.tfassbender.bucketlist.space.model.ListId
 import com.tfassbender.bucketlist.space.model.MAX
 import com.tfassbender.bucketlist.space.model.NOW
 import com.tfassbender.bucketlist.space.model.Role
@@ -15,6 +21,7 @@ import com.tfassbender.bucketlist.space.model.VersionConflictException
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
+import java.nio.file.Files
 import java.nio.file.Path
 import java.time.Clock
 import java.time.Duration
@@ -32,8 +39,9 @@ class SpaceServiceTest {
 
     private var nextId = 0
     private val repository by lazy { SpaceRepository(dataDir) }
+    private val imageStore by lazy { ImageStore(dataDir.resolve("images")) }
     private val service by lazy {
-        SpaceService(repository, Clock.fixed(NOW, ZoneOffset.UTC), Duration.ofDays(7)) { "id-${nextId++}" }
+        SpaceService(repository, imageStore, Clock.fixed(NOW, ZoneOffset.UTC), Duration.ofDays(7)) { "id-${nextId++}" }
     }
     private val travel = ListFields("Reisen", "Orte, die wir sehen wollen", "plane", "sky")
 
@@ -130,5 +138,90 @@ class SpaceServiceTest {
         val reloaded = SpaceRepository(dataDir).findById(SpaceId(spaceId.value))!!
 
         assertEquals(service.getSpace(TOBIAS, spaceId), reloaded)
+    }
+
+    // ---- Images -------------------------------------------------------------------------------------
+
+    private val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 1, 2, 3)
+
+    private fun itemInPersonalSpace(): Triple<SpaceId, ListId, ItemId> {
+        val spaceId = service.listSpaces(TOBIAS)[0].id
+        val (_, list) = service.createList(TOBIAS, spaceId, travel)
+        val item = service.addItem(TOBIAS, spaceId, list.id, ItemFields("Island"))
+        return Triple(spaceId, list.id, item.id)
+    }
+
+    private fun imageFiles(): Int {
+        val dir = dataDir.resolve("images")
+        return if (!Files.exists(dir)) 0 else Files.list(dir).use { it.count().toInt() }
+    }
+
+    @Test
+    fun `an added image is stored with its thumbnail and removed again`() {
+        val (spaceId, listId, itemId) = itemInPersonalSpace()
+
+        val item = service.addImage(TOBIAS, spaceId, listId, itemId, jpeg, jpeg)
+        val imageId = item.images.single().id
+
+        assertEquals(TOBIAS, item.images.single().createdBy)
+        assertTrue(imageStore.find(imageId.value, ImageSize.FULL) != null)
+        assertTrue(imageStore.find(imageId.value, ImageSize.THUMB) != null)
+
+        val removed = service.removeImage(TOBIAS, spaceId, listId, itemId, imageId)
+
+        assertTrue(removed.images.isEmpty())
+        assertEquals(0, imageFiles())
+    }
+
+    @Test
+    fun `invalid uploads and uploads by non-members leave no files`() {
+        val (spaceId, listId, itemId) = itemInPersonalSpace()
+
+        val invalid = assertThrows<ImageException> { service.addImage(TOBIAS, spaceId, listId, itemId, "<svg/>".toByteArray(), jpeg) }
+        val notMember = assertThrows<SpaceException> { service.addImage(EVA, spaceId, listId, itemId, jpeg, jpeg) }
+        val noItem = assertThrows<SpaceException> { service.addImage(TOBIAS, spaceId, listId, ItemId("gone"), jpeg, jpeg) }
+
+        assertEquals(ImageError.INVALID_IMAGE, invalid.error)
+        assertEquals(SpaceError.SPACE_NOT_FOUND, notMember.error)
+        assertEquals(SpaceError.ITEM_NOT_FOUND, noItem.error)
+        assertEquals(0, imageFiles())
+    }
+
+    @Test
+    fun `the image files go with the item, the list and the space`() {
+        val spaceId = service.createSpace(TOBIAS, "Zusammen").id
+        val (_, list) = service.createList(TOBIAS, spaceId, travel)
+        val first = service.addItem(TOBIAS, spaceId, list.id, ItemFields("Island"))
+        val second = service.addItem(TOBIAS, spaceId, list.id, ItemFields("Japan"))
+        service.addImage(TOBIAS, spaceId, list.id, first.id, jpeg, jpeg)
+        service.addImage(TOBIAS, spaceId, list.id, second.id, jpeg, jpeg)
+        assertEquals(4, imageFiles())
+
+        service.deleteItem(TOBIAS, spaceId, list.id, first.id)
+        assertEquals(2, imageFiles())
+
+        // Moving a list keeps the (flat) files; leaving as last member deletes the space and its images.
+        val personal = service.listSpaces(TOBIAS)[0].id
+        service.moveList(TOBIAS, spaceId, list.id, personal)
+        assertEquals(2, imageFiles())
+        service.deleteList(TOBIAS, personal, list.id)
+        assertEquals(0, imageFiles())
+
+        val (_, other) = service.createList(TOBIAS, spaceId, travel)
+        val third = service.addItem(TOBIAS, spaceId, other.id, ItemFields("Kanada"))
+        service.addImage(TOBIAS, spaceId, other.id, third.id, jpeg, jpeg)
+        service.leaveSpace(TOBIAS, spaceId, null)
+        assertEquals(0, imageFiles())
+    }
+
+    @Test
+    fun `an image over the limit is rejected and its files are removed`() {
+        val (spaceId, listId, itemId) = itemInPersonalSpace()
+        repeat(Item.MAX_IMAGES) { service.addImage(TOBIAS, spaceId, listId, itemId, jpeg, jpeg) }
+
+        val error = assertThrows<SpaceException> { service.addImage(TOBIAS, spaceId, listId, itemId, jpeg, jpeg) }
+
+        assertEquals(SpaceError.TOO_MANY_IMAGES, error.error)
+        assertEquals(2 * Item.MAX_IMAGES, imageFiles())
     }
 }

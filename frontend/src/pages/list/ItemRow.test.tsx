@@ -7,7 +7,7 @@ import { ItemRow } from './ItemRow'
 
 const item: Item = {
   id: 'i1', title: 'Polarlichter sehen', notes: null, done: false, doneAt: null, doneBy: null, tags: ['Natur'],
-  targetDate: null, link: null, location: null, version: 1, createdBy: 'u1', createdAt: '2026-01-01T00:00:00Z',
+  targetDate: null, link: null, location: null, images: [], version: 1, createdBy: 'u1', createdAt: '2026-01-01T00:00:00Z',
   updatedBy: 'u1', updatedAt: '2026-01-01T00:00:00Z',
 }
 

@@ -76,6 +76,7 @@ classDiagram
         LocalDate? targetDate
         String? link  «http(s), ≤2000»
         String? location  «≤1000»
+        List~ItemImage~ images  «≤20, upload order»
         Long version
         UserId createdBy
         Instant createdAt
@@ -83,10 +84,17 @@ classDiagram
         Instant updatedAt
     }
 
+    class ItemImage {
+        ImageId id
+        UserId createdBy
+        Instant createdAt
+    }
+
     Space "1" *-- "1..*" Membership : members
     Space "1" *-- "0..*" Invite : invites
     Space "1" *-- "0..*" BucketList : lists (ordered)
     BucketList "1" *-- "0..*" Item : items (ordered)
+    Item "1" *-- "0..20" ItemImage : images
     Membership --> Role
     Membership ..> User : userId
     Invite ..> User : createdBy
@@ -109,26 +117,34 @@ flowchart LR
             U1["&lt;userId&gt;.json<br/>User"]
         end
         subgraph spaces["spaces/"]
-            S1["&lt;spaceId&gt;.json<br/>Space<br/>├ members[]<br/>├ invites[]<br/>└ lists[]<br/>&nbsp;&nbsp;&nbsp;└ items[]"]
+            S1["&lt;spaceId&gt;.json<br/>Space<br/>├ members[]<br/>├ invites[]<br/>└ lists[]<br/>&nbsp;&nbsp;&nbsp;└ items[]<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ images[]"]
+        end
+        subgraph images["images/"]
+            I1["&lt;imageId&gt;.jpg<br/>&lt;imageId&gt;.thumb.jpg"]
         end
     end
     S1 -. "members[].userId,<br/>createdBy, updatedBy, doneBy" .-> U1
+    S1 -. "images[].id" .-> I1
 ```
 
 | Aggregate | File | Lookups |
 |---|---|---|
 | `User` | `users/<userId>.json` | by id: direct file; by email, display name, token hash: directory scan |
 | `Space` | `spaces/<spaceId>.json` | all spaces cached in memory after first access; "my spaces" and invite lookup scan the cache |
+| image files | `images/<imageId>.jpg`, `images/<imageId>.thumb.jpg` | by id; the metadata lives in `Item.images` |
 
 Consequences:
 
 - A user does **not** store which spaces they belong to; membership lives only in `Space.members`.
 - Lists and items have no files of their own; every change to a list or item rewrites the whole space file.
 - Display names for `createdBy` etc. are resolved at read time via `Space.referencedUsers()`.
+- Image files are flat, not per space, so moving a list to another space doesn't touch them. They are
+  deleted after the space file is saved (item, list or space deleted), so a failure leaves at most an
+  unreferenced file.
 
 ## Ids
 
-All ids are UUID strings wrapped in Kotlin value classes (`UserId`, `SpaceId`, `ListId`, `ItemId`) and
+All ids are UUID strings wrapped in Kotlin value classes (`UserId`, `SpaceId`, `ListId`, `ItemId`, `ImageId`) and
 serialized as bare strings. `UserId` is also the JWT subject.
 
 ## Rules and invariants

@@ -32,6 +32,7 @@ enum class SpaceError {
     INVALID_TAGS,
     INVALID_LINK,
     INVALID_LOCATION,
+    TOO_MANY_IMAGES,
 }
 
 /**

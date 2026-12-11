@@ -3,6 +3,8 @@ package com.tfassbender.bucketlist.rest
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.tfassbender.bucketlist.auth.AuthError
 import com.tfassbender.bucketlist.auth.AuthException
+import com.tfassbender.bucketlist.image.ImageUrlSigner
+import com.tfassbender.bucketlist.image.model.ImageException
 import com.tfassbender.bucketlist.space.model.BucketList
 import com.tfassbender.bucketlist.space.model.Item
 import com.tfassbender.bucketlist.space.model.SpaceError
@@ -26,6 +28,7 @@ import java.util.UUID
 class RestExceptionMapper @Inject constructor(
     @param:ConfigProperty(name = "bucketlist.errors.include-stack-trace", defaultValue = "false")
     private val includeStackTrace: Boolean,
+    private val imageUrls: ImageUrlSigner,
 ) : ExceptionMapper<Throwable> {
 
     private val log = Logger.getLogger(RestExceptionMapper::class.java)
@@ -33,6 +36,7 @@ class RestExceptionMapper @Inject constructor(
     override fun toResponse(exception: Throwable): Response = when (exception) {
         is AuthException -> error(statusFor(exception.error), exception.error.name, exception.message)
         is SpaceException -> error(statusFor(exception.error), exception.error.name, exception.message)
+        is ImageException -> error(Response.Status.BAD_REQUEST, exception.error.name, exception.message)
         is VersionConflictException -> conflict(exception)
         is IllegalArgumentException -> error(Response.Status.BAD_REQUEST, "INVALID_REQUEST", exception.message)
         is WebApplicationException -> exception.response
@@ -97,13 +101,14 @@ class RestExceptionMapper @Inject constructor(
         SpaceError.INVALID_TAGS,
         SpaceError.INVALID_LINK,
         SpaceError.INVALID_LOCATION,
+        SpaceError.TOO_MANY_IMAGES,
         -> Response.Status.BAD_REQUEST
     }
 
     private fun conflict(exception: VersionConflictException): Response {
         val current: Any = when (val stored = exception.current) {
-            is BucketList -> stored.toDto()
-            is Item -> stored.toDto()
+            is BucketList -> stored.toDto(imageUrls)
+            is Item -> stored.toDto(imageUrls)
             else -> error("Unexpected conflict payload ${stored::class}")
         }
         return Response.status(Response.Status.CONFLICT)

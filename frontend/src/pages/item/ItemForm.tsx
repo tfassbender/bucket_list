@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Item } from '../../api/types'
 import { Icon } from '../../components/Icon'
@@ -15,10 +15,12 @@ interface ItemFormProps {
   onDelete: () => void
   /** Focuses and selects the title, so typing replaces a default title. */
   selectTitle?: boolean
+  /** The photo section; images are saved on their own, not with the fields. */
+  gallery?: ReactNode
 }
 
 /** Edit mode of the item page. Check-off is sent at once; the other fields are saved with "Fertig". */
-export function ItemForm({ item, draft, onChange, onToggleDone, onDelete, selectTitle = false }: ItemFormProps) {
+export function ItemForm({ item, draft, onChange, onToggleDone, onDelete, selectTitle = false, gallery }: ItemFormProps) {
   const { t } = useTranslation()
   const id = useId()
   return (
@@ -48,6 +50,7 @@ export function ItemForm({ item, draft, onChange, onToggleDone, onDelete, select
         <TextInput id={`${id}-link`} label={t('item.fields.link')} type="url" value={draft.link} maxLength={2000}
           placeholder="https://" onChange={(value) => onChange('link', value)} testId="item-form-link" />
       </div>
+      {gallery}
       <div className={styles.deleteRow}>
         <button type="button" className={ui.danger} onClick={onDelete} data-testid="item-delete">
           <Icon name="fa-regular fa-trash-can" /> {t('item.deleteAction')}

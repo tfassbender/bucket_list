@@ -22,9 +22,8 @@ an idea is refined, it moves into [design.md](design.md) or its own document.
 
 ## Images
 
-- Attach **images** to items (and maybe to lists), for example inspiration photos beforehand or
-  memories once something is done.
-- To clarify later: storage location and size limits, resizing/thumbnails, and uploading from a phone camera.
+- Item photos are implemented (see [design.md](design.md#images)). Still ideas: a cover image per list,
+  captions, reordering photos.
 
 ## Collaboration
 

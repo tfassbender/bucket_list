@@ -16,6 +16,10 @@
   --backdrop: rgba(5, 6, 15, 0.6);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
   --shadow-drag: 0 12px 32px rgba(0, 0, 0, 0.45);
+  /* Photo overlays stay dark in both themes, so photos are shown on a neutral, dark background. */
+  --overlay: rgba(5, 6, 15, 0.94);
+  --overlay-control: rgba(0, 0, 0, 0.65);
+  --overlay-text: #f2f3ff;
 
   --c-coral: #ff6b6b;
   --c-amber: #ffc94d;
@@ -46,6 +50,7 @@
   --size-grip: 40px;
   --size-page: 720px;
   --size-dialog: 440px;
+  --size-lightbox: 960px;
 
   --radius-sm: 8px;
   --radius-md: 14px;

@@ -41,4 +41,12 @@ export const itemsApi = {
   move: (spaceId: string, listId: string, itemId: string, afterItemId: string | null) =>
     api<void>('POST', `${item(spaceId, listId, itemId)}/move`, { afterItemId }),
   remove: (spaceId: string, listId: string, itemId: string) => api<void>('DELETE', item(spaceId, listId, itemId)),
+  addImage: (spaceId: string, listId: string, itemId: string, image: Blob, thumbnail: Blob) => {
+    const form = new FormData()
+    form.append('image', image, 'image.jpg')
+    form.append('thumbnail', thumbnail, 'thumbnail.jpg')
+    return api<Item>('POST', `${item(spaceId, listId, itemId)}/images`, form)
+  },
+  removeImage: (spaceId: string, listId: string, itemId: string, imageId: string) =>
+    api<Item>('DELETE', `${item(spaceId, listId, itemId)}/images/${encodeURIComponent(imageId)}`),
 }

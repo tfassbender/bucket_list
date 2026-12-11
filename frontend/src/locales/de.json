@@ -14,7 +14,8 @@
     "save": "Speichern",
     "saved": "Gespeichert",
     "saving": "Wird gespeichert …",
-    "someone": "Jemand"
+    "someone": "Jemand",
+    "close": "Schließen"
   },
   "auth": {
     "email": "E-Mail",
@@ -209,6 +210,24 @@
       "targetDate": "Wunschtermin",
       "location": "Ort",
       "link": "Link"
+    },
+    "images": {
+      "title": "Bilder",
+      "titleWithCount": "Bilder ({{count}})",
+      "add": "Bilder hinzufügen",
+      "open": "Bild {{n}} vergrößern",
+      "alt": "Bild {{n}}",
+      "remove": "Bild entfernen",
+      "removeTitle": "Bild löschen?",
+      "removeMessage": "Das Bild wird für alle in diesem Bereich gelöscht.",
+      "uploading": "Wird hochgeladen …",
+      "close": "Schließen",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "counter": "{{n}} / {{total}} · von {{name}}",
+      "rowCount_one": "{{count}} Bild",
+      "rowCount_other": "{{count}} Bilder",
+      "limit": "Höchstens {{max}} Bilder pro Eintrag."
     }
   },
   "conflict": {
@@ -278,6 +297,10 @@
     "INVALID_NOTES": "Die Notizen sind zu lang (höchstens 20.000 Zeichen).",
     "INVALID_TAGS": "Höchstens 10 Tags mit je höchstens 30 Zeichen.",
     "INVALID_LINK": "Der Link muss mit http:// oder https:// beginnen.",
-    "INVALID_LOCATION": "Der Ort ist zu lang (höchstens 1000 Zeichen)."
+    "INVALID_LOCATION": "Der Ort ist zu lang (höchstens 1000 Zeichen).",
+    "INVALID_IMAGE": "Diese Datei ist kein gültiges Bild.",
+    "IMAGE_TOO_LARGE": "Das Bild ist zu groß.",
+    "TOO_MANY_IMAGES": "Dieser Eintrag hat schon die maximale Anzahl an Bildern.",
+    "IMAGE_UNREADABLE": "Dieses Bild konnte nicht gelesen werden. Versuche es mit einem JPEG oder PNG."
   }
 }

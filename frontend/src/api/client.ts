@@ -36,7 +36,9 @@ export function onUnauthorized(handler: (() => void) | null): void {
 export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
   const token = getToken()
   const headers: Record<string, string> = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  // For FormData (image uploads) the browser sets the multipart Content-Type including the boundary.
+  const isForm = body instanceof FormData
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
 
   let response: Response
@@ -44,9 +46,10 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
     response = await fetch(`/api${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      // Saves triggered while the tab is being hidden or closed must still reach the server.
-      keepalive: method !== 'GET',
+      body: body === undefined || isForm ? (body as FormData | undefined) : JSON.stringify(body),
+      // Saves triggered while the tab is being hidden or closed must still reach the server. keepalive
+      // requests are limited to 64 KB, so uploads can't use it.
+      keepalive: method !== 'GET' && !isForm,
     })
   } catch {
     throw new ApiError(0, 'NETWORK_ERROR', null)

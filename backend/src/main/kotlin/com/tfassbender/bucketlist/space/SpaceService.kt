@@ -2,11 +2,14 @@ package com.tfassbender.bucketlist.space
 
 import com.tfassbender.bucketlist.auth.AuthTokens
 import com.tfassbender.bucketlist.auth.model.UserId
+import com.tfassbender.bucketlist.image.ImageStore
 import com.tfassbender.bucketlist.space.model.BucketList
+import com.tfassbender.bucketlist.space.model.ImageId
 import com.tfassbender.bucketlist.space.model.Invite
 import com.tfassbender.bucketlist.space.model.Item
 import com.tfassbender.bucketlist.space.model.ItemFields
 import com.tfassbender.bucketlist.space.model.ItemId
+import com.tfassbender.bucketlist.space.model.ItemImage
 import com.tfassbender.bucketlist.space.model.ListFields
 import com.tfassbender.bucketlist.space.model.ListId
 import com.tfassbender.bucketlist.space.model.Space
@@ -31,10 +34,14 @@ data class InvitePreview(val space: Space, val invite: Invite, val alreadyMember
  * The use cases around spaces, lists and items. Every operation checks that the caller is a member of
  * the space (non-members get [SpaceError.SPACE_NOT_FOUND]) and runs under a per-space lock, so two
  * concurrent writes to the same space file can't overwrite each other.
+ *
+ * Image files are deleted after the space is saved, so a failure leaves at most an unreferenced file,
+ * never an item pointing to a missing image.
  */
 @ApplicationScoped
 class SpaceService(
     private val spaces: SpaceRepository,
+    private val images: ImageStore,
     private val clock: Clock,
     private val inviteTtl: Duration,
     private val idGenerator: () -> String,
@@ -43,10 +50,11 @@ class SpaceService(
     @Inject
     constructor(
         spaces: SpaceRepository,
+        images: ImageStore,
         clock: Clock,
         @ConfigProperty(name = "bucketlist.invites.ttl-days", defaultValue = "7")
         inviteTtlDays: Long,
-    ) : this(spaces, clock, Duration.ofDays(inviteTtlDays), idGenerator = { UUID.randomUUID().toString() })
+    ) : this(spaces, images, clock, Duration.ofDays(inviteTtlDays), idGenerator = { UUID.randomUUID().toString() })
 
     private val locks = ConcurrentHashMap<SpaceId, Any>()
     private val personalSpaceLock = Any()
@@ -73,8 +81,14 @@ class SpaceService(
 
     fun leaveSpace(userId: UserId, spaceId: SpaceId, newOwnerId: UserId?) {
         withLock(spaceId) {
-            val remaining = requireMember(userId, spaceId).leave(userId, newOwnerId)
-            if (remaining == null) spaces.delete(spaceId) else spaces.save(remaining)
+            val space = requireMember(userId, spaceId)
+            val remaining = space.leave(userId, newOwnerId)
+            if (remaining != null) {
+                spaces.save(remaining)
+            } else {
+                spaces.delete(spaceId)
+                deleteImageFiles(space.imageIds())
+            }
         }
     }
 
@@ -121,7 +135,12 @@ class SpaceService(
         modifyList(userId, spaceId, listId) { it.edit(baseVersion, fields, userId, clock.instant()) }
 
     fun deleteList(userId: UserId, spaceId: SpaceId, listId: ListId) {
-        modify(userId, spaceId) { it.removeList(listId) }
+        lateinit var removedImages: List<ImageId>
+        modify(userId, spaceId) { space ->
+            removedImages = space.list(listId).imageIds()
+            space.removeList(listId)
+        }
+        deleteImageFiles(removedImages)
     }
 
     /** Moves a list into another space; the caller must be a member of both. */
@@ -166,7 +185,37 @@ class SpaceService(
     }
 
     fun deleteItem(userId: UserId, spaceId: SpaceId, listId: ListId, itemId: ItemId) {
-        modifyList(userId, spaceId, listId) { it.removeItem(itemId) }
+        lateinit var removedImages: List<ImageId>
+        modifyList(userId, spaceId, listId) { list ->
+            removedImages = list.item(itemId).imageIds()
+            list.removeItem(itemId)
+        }
+        deleteImageFiles(removedImages)
+    }
+
+    // ---- Images -------------------------------------------------------------------------------------
+
+    /**
+     * Stores the files first (which validates them) and then adds the image to the item. If the item can't
+     * take it (not a member, item gone, too many images), the files are removed again.
+     */
+    fun addImage(userId: UserId, spaceId: SpaceId, listId: ListId, itemId: ItemId, image: ByteArray, thumbnail: ByteArray): Item {
+        requireMember(userId, spaceId)
+        val imageId = ImageId(idGenerator())
+        images.write(imageId.value, image, thumbnail)
+        try {
+            val now = clock.instant()
+            return modifyItem(userId, spaceId, listId, itemId) { it.addImage(ItemImage(imageId, userId, now), now) }
+        } catch (e: RuntimeException) {
+            deleteImageFiles(listOf(imageId))
+            throw e
+        }
+    }
+
+    fun removeImage(userId: UserId, spaceId: SpaceId, listId: ListId, itemId: ItemId, imageId: ImageId): Item {
+        val item = modifyItem(userId, spaceId, listId, itemId) { it.removeImage(imageId, userId, clock.instant()) }
+        deleteImageFiles(listOf(imageId))
+        return item
     }
 
     // ---- Helpers ------------------------------------------------------------------------------------
@@ -209,6 +258,8 @@ class SpaceService(
         }
         return changed
     }
+
+    private fun deleteImageFiles(imageIds: List<ImageId>) = images.delete(imageIds.map { it.value })
 
     private fun <T> withLock(spaceId: SpaceId, action: () -> T): T =
         synchronized(locks.computeIfAbsent(spaceId) { Any() }) { action() }

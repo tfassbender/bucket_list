@@ -106,14 +106,21 @@ List        { …ListSummary fields, items: Item[] }      // items in display or
 | POST | `/spaces/{s}/lists/{l}/items/{i}/done` | `{ done }` | `Item` (no version check) |
 | POST | `/spaces/{s}/lists/{l}/items/{i}/move` | `{ afterItemId }` (`null` = to the top) | 204 (no version check) |
 | DELETE | `/spaces/{s}/lists/{l}/items/{i}` | | 204 |
+| POST | `/spaces/{s}/lists/{l}/items/{i}/images` | multipart: `image`, `thumbnail` (JPEG files) | 201 `Item` (no version check) |
+| DELETE | `/spaces/{s}/lists/{l}/items/{i}/images/{imageId}` | | `Item` (no version check; an unknown image changes nothing) |
+| GET | `/images/{imageId}?size=full\|thumb&exp=…&sig=…` *public* | | the JPEG, or 404 for a wrong/expired signature |
 
 ```
-Item       { id, title, notes, done, doneAt, doneBy, tags, targetDate, link, location, version,
-             createdBy, createdAt, updatedBy, updatedAt }
+Item       { id, title, notes, done, doneAt, doneBy, tags, targetDate, link, location, images: ItemImage[],
+             version, createdBy, createdAt, updatedBy, updatedAt }
+ItemImage  { id, url, thumbnailUrl, createdBy, createdAt }   // urls are signed, expire after ~24 h
 ItemDetail { spaceId, spaceName, listId, listTitle, listIcon, listColor, item: Item, people }
 ```
 
-Every change of an item (edit, check off) increases its `version`. A move whose `afterItemId` no longer
+Images: the client resizes before uploading (doc/design.md, "Images"). The image URLs need no bearer token;
+they are only handed out to space members and are valid until `exp` (24 h, rounded up to the next hour).
+
+Every change of an item (edit, check off, adding or removing an image) increases its `version`. A move whose `afterItemId` no longer
 exists returns 404 `ITEM_NOT_FOUND`; the client refetches.
 
 ## Limits and space error codes
@@ -128,6 +135,8 @@ exists returns 404 `ITEM_NOT_FOUND`; the client refetches.
 | notes | at most 20000 characters | `INVALID_NOTES` |
 | tags | at most 10, each 1 to 30 characters, duplicates (ignoring case) removed | `INVALID_TAGS` |
 | link | `http://` or `https://`, at most 2000 characters | `INVALID_LINK` |
+| images | at most 20 per item | `TOO_MANY_IMAGES` |
+| image upload | JPEG; image ≤ 5 MB, thumbnail ≤ 512 KB | `INVALID_IMAGE`, `IMAGE_TOO_LARGE` |
 | location | at most 1000 characters | `INVALID_LOCATION` |
 
 Other codes: `SPACE_NOT_FOUND`, `LIST_NOT_FOUND`, `ITEM_NOT_FOUND` (404); `INVITE_NOT_FOUND` (404,

@@ -1,8 +1,10 @@
 package com.tfassbender.bucketlist.rest
 
 import com.tfassbender.bucketlist.auth.AuthService
+import com.tfassbender.bucketlist.image.ImageUrlSigner
 import com.tfassbender.bucketlist.space.SpaceService
 import com.tfassbender.bucketlist.space.model.BucketList
+import com.tfassbender.bucketlist.space.model.ImageId
 import com.tfassbender.bucketlist.space.model.ItemId
 import com.tfassbender.bucketlist.space.model.ListId
 import com.tfassbender.bucketlist.space.model.Space
@@ -20,6 +22,9 @@ import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.core.SecurityContext
+import org.jboss.resteasy.reactive.RestForm
+import org.jboss.resteasy.reactive.multipart.FileUpload
+import java.nio.file.Files
 
 /** Lists and their items inside a space. */
 @Path("/api/spaces/{spaceId}/lists")
@@ -29,6 +34,7 @@ import jakarta.ws.rs.core.SecurityContext
 class ListResource(
     private val spaces: SpaceService,
     private val auth: AuthService,
+    private val imageUrls: ImageUrlSigner,
 ) {
 
     @PathParam("spaceId")
@@ -75,7 +81,7 @@ class ListResource(
     @Path("/{listId}/items")
     fun addItem(@PathParam("listId") listId: String, request: ItemRequestDto): Response {
         val item = spaces.addItem(me, space, ListId(listId), request.toFields())
-        return Response.status(Response.Status.CREATED).entity(item.toDto()).build()
+        return Response.status(Response.Status.CREATED).entity(item.toDto(imageUrls)).build()
     }
 
     @GET
@@ -83,20 +89,20 @@ class ListResource(
     fun getItem(@PathParam("listId") listId: String, @PathParam("itemId") itemId: String): ItemDetailDto {
         val (space, list, item) = spaces.getItem(me, space, ListId(listId), ItemId(itemId))
         val people = auth.displayNames(listOfNotNull(item.createdBy, item.updatedBy, item.doneBy)).toPeople()
-        return ItemDetailDto(space.id.value, space.name, list.id.value, list.title, list.icon, list.color, item.toDto(), people)
+        return ItemDetailDto(space.id.value, space.name, list.id.value, list.title, list.icon, list.color, item.toDto(imageUrls), people)
     }
 
     @PATCH
     @Path("/{listId}/items/{itemId}")
     fun updateItem(@PathParam("listId") listId: String, @PathParam("itemId") itemId: String, request: ItemRequestDto): ItemDto {
         val baseVersion = requireNotNull(request.baseVersion) { "baseVersion is required" }
-        return spaces.updateItem(me, space, ListId(listId), ItemId(itemId), baseVersion, request.toFields()).toDto()
+        return spaces.updateItem(me, space, ListId(listId), ItemId(itemId), baseVersion, request.toFields()).toDto(imageUrls)
     }
 
     @POST
     @Path("/{listId}/items/{itemId}/done")
     fun setDone(@PathParam("listId") listId: String, @PathParam("itemId") itemId: String, request: DoneRequestDto): ItemDto =
-        spaces.setItemDone(me, space, ListId(listId), ItemId(itemId), request.done).toDto()
+        spaces.setItemDone(me, space, ListId(listId), ItemId(itemId), request.done).toDto(imageUrls)
 
     @POST
     @Path("/{listId}/items/{itemId}/move")
@@ -112,10 +118,37 @@ class ListResource(
         return Response.noContent().build()
     }
 
+    /** Both variants are produced by the client (doc/design.md, "Images"); the server only validates them. */
+    @POST
+    @Path("/{listId}/items/{itemId}/images")
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    fun addImage(
+        @PathParam("listId") listId: String,
+        @PathParam("itemId") itemId: String,
+        @RestForm("image") image: FileUpload?,
+        @RestForm("thumbnail") thumbnail: FileUpload?,
+    ): Response {
+        val item = spaces.addImage(me, space, ListId(listId), ItemId(itemId), image.bytes("image"), thumbnail.bytes("thumbnail"))
+        return Response.status(Response.Status.CREATED).entity(item.toDto(imageUrls)).build()
+    }
+
+    @DELETE
+    @Path("/{listId}/items/{itemId}/images/{imageId}")
+    fun removeImage(
+        @PathParam("listId") listId: String,
+        @PathParam("itemId") itemId: String,
+        @PathParam("imageId") imageId: String,
+    ): ItemDto = spaces.removeImage(me, space, ListId(listId), ItemId(itemId), ImageId(imageId)).toDto(imageUrls)
+
+    private fun FileUpload?.bytes(part: String): ByteArray {
+        requireNotNull(this) { "The multipart part '$part' is missing" }
+        return Files.readAllBytes(uploadedFile())
+    }
+
     private fun detail(space: Space, list: BucketList): ListDetailDto {
         val people = auth.displayNames(
             listOf(list.createdBy, list.updatedBy) + list.items.flatMap { listOfNotNull(it.createdBy, it.updatedBy, it.doneBy) },
         )
-        return ListDetailDto(space.id.value, space.name, space.personal, list.toDto(), people.toPeople())
+        return ListDetailDto(space.id.value, space.name, space.personal, list.toDto(imageUrls), people.toPeople())
     }
 }

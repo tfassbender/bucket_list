@@ -59,6 +59,7 @@ function ItemBody({ item }: { item: Item }) {
   const content = (
     <>
       <span className={styles.title} data-testid="item-title">{item.title}</span>
+      {item.images.length > 0 && <PhotoCount count={item.images.length} />}
       {item.tags.length > 0 && (
         <span className={styles.tags}>
           {item.tags.map((tag) => (
@@ -69,4 +70,13 @@ function ItemBody({ item }: { item: Item }) {
     </>
   )
   return <span className={styles.body}>{content}</span>
+}
+
+function PhotoCount({ count }: { count: number }) {
+  const { t } = useTranslation()
+  return (
+    <span className={styles.photos} aria-label={t('item.images.rowCount', { count })} data-testid="item-photo-count">
+      <Icon name="camera" /> {count}
+    </span>
+  )
 }

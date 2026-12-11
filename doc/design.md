@@ -95,9 +95,8 @@ about 30 Font Awesome Free icons (travel, nature, food, music, learning, …; se
 
 ## Images
 
-Scope (**Decided**): a photo gallery per **item** (no list covers), with a lightbox, as in
-`mockup/item.html`. Images are loaded through **short-lived signed URLs** (**Decided**). The details
-below are **Proposed**.
+**Decided** and implemented: a photo gallery per **item** (no list covers), with a lightbox, as in
+`mockup/item.html`. Images are loaded through **short-lived signed URLs**.
 
 ### Upload
 - The **client resizes and re-encodes** every photo before uploading, because phone photos are 5 to
@@ -112,15 +111,15 @@ below are **Proposed**.
   so they never conflict with someone editing the text fields. They do raise the item's `version`.
 
 ### Storage
-- Files: `data/images/<spaceId>/<imageId>.jpg` and `<imageId>.thumb.jpg`.
+- Files: `data/images/<imageId>.jpg` and `<imageId>.thumb.jpg`. They are flat, not per space, so
+  **moving a list** to another space doesn't touch them, and a URL doesn't need the space id.
 - The item stores the metadata: `images: [{ id, createdBy, createdAt }]`, in upload order.
-- Deleting an item, a list or a space deletes its image files. **Moving a list** to another space moves
-  its image files too.
+- Deleting an item, a list or a space deletes its image files, after the space file is saved.
 - The files are written before the item JSON. If saving the item fails, the files are removed again.
 
 ### Serving: signed URLs
 - Every item in an API response carries, for each image, a `url` and a `thumbnailUrl`, for example
-  `/api/images/<spaceId>/<imageId>?size=thumb&exp=<epochSeconds>&sig=<HMAC-SHA256>`. They are only
+  `/api/images/<imageId>?size=thumb&exp=<epochSeconds>&sig=<HMAC-SHA256>`. They are only
   handed to space members, so the signature replaces the membership check, and `<img src>` works without a
   bearer token. The Android app can use them with its image loader the same way.
 - Expiry is **24 h**, with `exp` rounded up to the next full hour. The URLs therefore stay the same for an
@@ -131,7 +130,8 @@ below are **Proposed**.
 
 ### UI
 - Item page, read mode: thumbnail grid. Tapping opens the lightbox: full image, previous/next by
-  swipe or arrow keys, closed with ×, Escape or the back button.
+  swipe or arrow keys, closed with ×, Escape or the back button. The open image is kept in the history
+  entry, so "back" closes the lightbox instead of leaving the page.
 - Edit mode: "Add photos" (`<input type="file" accept="image/*" multiple>`; phones offer the camera),
   and a delete button per image, with a confirmation dialog.
 - List page: items with photos show a small camera icon with the count.

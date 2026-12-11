@@ -16,6 +16,7 @@ import ui from '../../components/ui.module.css'
 import { opensInEditMode } from '../../lib/editState'
 import { colorVar } from '../../lib/listStyle'
 import { ItemForm } from './ItemForm'
+import { ItemGallery } from './ItemGallery'
 import { ItemTopBar } from './ItemTopBar'
 import { ItemView } from './ItemView'
 import { useItemEditor } from './useItemEditor'
@@ -62,6 +63,7 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
     navigate(listPath, { replace: true })
   }
 
+  const gallery = <ItemGallery detail={detail} editing={editing} onItemChange={editor.storeItem} />
   const changedBy = editor.conflict ? detail.people[editor.conflict.changedBy] ?? t('common.someone') : ''
   return (
     <main className={`${ui.page} ${styles.itemPage}`} style={{ '--list': colorVar(detail.listColor) } as CSSProperties}>
@@ -75,10 +77,13 @@ function ItemScreen({ detail }: { detail: ItemDetail }) {
       <ErrorMessage error={error ?? editor.error} />
       {editing ? (
         <ItemForm item={item} draft={editor.draft} onChange={editor.update} onDelete={() => setConfirmDelete(true)}
-          selectTitle={selectTitle}
+          selectTitle={selectTitle} gallery={gallery}
           onToggleDone={() => editor.setDone(!item.done).then(() => setError(null), setError)} />
       ) : (
-        <ItemView item={item} people={detail.people} />
+        <>
+          <ItemView item={item} people={detail.people} />
+          {gallery}
+        </>
       )}
       {confirmDelete && (
         <ConfirmDialog title={t('item.deleteTitle')} message={t('item.deleteMessage', { title: item.title })}

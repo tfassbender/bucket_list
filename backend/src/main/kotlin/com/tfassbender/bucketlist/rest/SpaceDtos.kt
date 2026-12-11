@@ -1,9 +1,12 @@
 package com.tfassbender.bucketlist.rest
 
 import com.tfassbender.bucketlist.auth.model.UserId
+import com.tfassbender.bucketlist.image.ImageUrlSigner
+import com.tfassbender.bucketlist.image.model.ImageSize
 import com.tfassbender.bucketlist.space.model.BucketList
 import com.tfassbender.bucketlist.space.model.Item
 import com.tfassbender.bucketlist.space.model.ItemFields
+import com.tfassbender.bucketlist.space.model.ItemImage
 import com.tfassbender.bucketlist.space.model.ListFields
 import com.tfassbender.bucketlist.space.model.Space
 import java.time.Instant
@@ -118,11 +121,21 @@ data class ItemDto(
     val targetDate: LocalDate?,
     val link: String?,
     val location: String?,
+    val images: List<ItemImageDto>,
     val version: Long,
     val createdBy: String,
     val createdAt: Instant,
     val updatedBy: String,
     val updatedAt: Instant,
+)
+
+/** [url] and [thumbnailUrl] are signed and expire (doc/design.md, "Images"); they need no bearer token. */
+data class ItemImageDto(
+    val id: String,
+    val url: String,
+    val thumbnailUrl: String,
+    val createdBy: String,
+    val createdAt: Instant,
 )
 
 data class ItemDetailDto(
@@ -164,14 +177,18 @@ fun BucketList.toSummaryDto() = ListSummaryDto(
     createdBy.value, createdAt, updatedBy.value, updatedAt,
 )
 
-fun BucketList.toDto() = ListDto(
+fun BucketList.toDto(signer: ImageUrlSigner) = ListDto(
     id.value, title, description, icon, color, version, items.size, doneCount,
-    createdBy.value, createdAt, updatedBy.value, updatedAt, items.map { it.toDto() },
+    createdBy.value, createdAt, updatedBy.value, updatedAt, items.map { it.toDto(signer) },
 )
 
-fun Item.toDto() = ItemDto(
-    id.value, title, notes, done, doneAt, doneBy?.value, tags, targetDate, link, location, version,
-    createdBy.value, createdAt, updatedBy.value, updatedAt,
+fun Item.toDto(signer: ImageUrlSigner) = ItemDto(
+    id.value, title, notes, done, doneAt, doneBy?.value, tags, targetDate, link, location,
+    images.map { it.toDto(signer) }, version, createdBy.value, createdAt, updatedBy.value, updatedAt,
+)
+
+fun ItemImage.toDto(signer: ImageUrlSigner) = ItemImageDto(
+    id.value, signer.url(id.value, ImageSize.FULL), signer.url(id.value, ImageSize.THUMB), createdBy.value, createdAt,
 )
 
 fun Map<UserId, String>.toPeople(): Map<String, String> = mapKeys { it.key.value }

@@ -77,11 +77,21 @@ export interface Item {
   targetDate: string | null
   link: string | null
   location: string | null
+  images: ItemImage[]
   version: number
   createdBy: string
   createdAt: string
   updatedBy: string
   updatedAt: string
+}
+
+/** The URLs are signed and expire after about a day (doc/design.md, "Images"); they need no token. */
+export interface ItemImage {
+  id: string
+  url: string
+  thumbnailUrl: string
+  createdBy: string
+  createdAt: string
 }
 
 export interface BucketList extends ListSummary {

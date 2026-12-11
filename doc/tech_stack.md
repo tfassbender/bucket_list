@@ -94,7 +94,7 @@ A small `ArchitectureTest` (plain JUnit 5, no `@QuarkusTest`) keeps this structu
 
 1. No dependency cycles between the top-level packages.
 2. `<feature>.model` doesn't depend on Quarkus, Jakarta, Jackson, Vert.x or `java.nio.file`.
-3. Feature packages and `storage` don't depend on `rest`.
+3. Feature packages (`auth`, `space`, `image`) and `storage` don't depend on `rest`.
 4. Only `rest` uses JAX-RS (`jakarta.ws.rs..`).
 5. `storage` doesn't depend on any feature package (it's plain infrastructure).
 
@@ -189,7 +189,7 @@ No database. The data directory is configured with `bucketlist.data.dir`:
 data/
 ├── users/<userId>.json         one file per account
 ├── spaces/<spaceId>.json       one file per space: members, invites, lists, items
-└── images/<spaceId>/<imageId>.<ext>   uploaded images (+ a thumbnail), metadata in the space JSON
+└── images/<imageId>.jpg (+ .thumb.jpg)  uploaded images, metadata in the space JSON
 ```
 
 - All JSON writes go through an `AtomicJsonFile` helper (write a temp file, then move it into place),

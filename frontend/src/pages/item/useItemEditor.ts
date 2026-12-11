@@ -67,5 +67,5 @@ export function useItemEditor(detail: ItemDetail) {
     storeItem(await itemsApi.setDone(spaceId, listId, item.id, done))
   }
 
-  return { ...editor, setDone }
+  return { ...editor, setDone, storeItem }
 }

@@ -24,6 +24,8 @@ data class BucketList(
 ) {
     val doneCount: Int get() = items.count { it.done }
 
+    fun imageIds(): List<ImageId> = items.flatMap { it.imageIds() }
+
     fun edit(baseVersion: Long, fields: ListFields, by: UserId, now: Instant): BucketList {
         if (baseVersion != version) {
             throw VersionConflictException(this, "List ${id.value} is at version $version, not $baseVersion")

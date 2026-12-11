@@ -25,7 +25,7 @@ them as environment variables / `-D` system properties.
 
 | Property | Purpose |
 |---|---|
-| `bucketlist.data.dir` | Directory for `users/` and `spaces/` (default `data`) |
+| `bucketlist.data.dir` | Directory for `users/`, `spaces/` and `images/` (default `data`) |
 | `smallrye.jwt.sign.key.location`, `smallrye.jwt.verify.key.location` | Your own HS256 JWK; the committed `jwt-dev-secret.jwk` is for development only |
 | `bucketlist.auth.jwt.expiration-hours` | Token lifetime (default 8760 = 365 days) |
 | `quarkus.mailer.from`, `quarkus.mailer.host`, `quarkus.mailer.port`, `quarkus.mailer.username`, `quarkus.mailer.password`, `quarkus.mailer.tls` / `quarkus.mailer.start-tls` | SMTP for verification and password-reset emails |
@@ -33,6 +33,7 @@ them as environment variables / `-D` system properties.
 | `bucketlist.auth.password-reset.link-base-url` | Public URL of the `/reset-password` page used in emails |
 | `bucketlist.auth.email-disabled` | `true` skips email verification (default `false` in production) |
 | `bucketlist.invites.ttl-days` | How long invite links stay valid (default 7) |
+| `bucketlist.images.signing-key` | Secret for signing image URLs; if unset, a random key per start (issued image URLs then expire on restart) |
 | `quarkus.http.port` | HTTP port (default 4721) |
 
 ## Tech stack

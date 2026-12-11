@@ -98,6 +98,8 @@ data class Space(
         return copy(lists = lists.filterNot { it.id == listId })
     }
 
+    fun imageIds(): List<ImageId> = lists.flatMap { it.imageIds() }
+
     /** Every user referenced by this space, for resolving display names. */
     fun referencedUsers(): Set<UserId> {
         val fromLists = lists.flatMap { list ->

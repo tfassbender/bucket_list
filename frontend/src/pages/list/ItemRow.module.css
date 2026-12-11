@@ -107,6 +107,15 @@ button.check {
   margin-top: var(--space-2);
 }
 
+.photos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  color: var(--text-faint);
+  font-size: var(--font-xs);
+}
+
 .chevron {
   flex: none;
   color: var(--text-faint);

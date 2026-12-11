@@ -74,4 +74,17 @@ class ItemTest {
 
         assertSame(edited, conflict.current)
     }
+
+    @Test
+    fun `images are added up to the limit and removing a missing one changes nothing`() {
+        val full = (1..Item.MAX_IMAGES).fold(item) { current, n -> current.addImage(ItemImage(ImageId("img$n"), EVA, NOW), NOW) }
+
+        val error = assertThrows<SpaceException> { full.addImage(ItemImage(ImageId("one-more"), EVA, NOW), NOW) }
+        val removed = full.removeImage(ImageId("img1"), TOBIAS, NOW)
+
+        assertEquals(SpaceError.TOO_MANY_IMAGES, error.error)
+        assertEquals(item.version + Item.MAX_IMAGES, full.version)
+        assertEquals(Item.MAX_IMAGES - 1, removed.images.size)
+        assertSame(removed, removed.removeImage(ImageId("img1"), TOBIAS, NOW))
+    }
 }

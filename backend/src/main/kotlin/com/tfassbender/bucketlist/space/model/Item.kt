@@ -4,6 +4,13 @@ import com.tfassbender.bucketlist.auth.model.UserId
 import java.time.Instant
 import java.time.LocalDate
 
+/** Metadata of a photo of an item; the files are kept by the image store under [id]. */
+data class ItemImage(
+    val id: ImageId,
+    val createdBy: UserId,
+    val createdAt: Instant,
+)
+
 /**
  * One bucket-list entry. [version] increases with every change and is used for optimistic locking
  * (see doc/sync.md).
@@ -19,6 +26,7 @@ data class Item(
     val targetDate: LocalDate? = null,
     val link: String? = null,
     val location: String? = null,
+    val images: List<ItemImage> = emptyList(),
     val version: Long = 1,
     val createdBy: UserId,
     val createdAt: Instant,
@@ -48,7 +56,23 @@ data class Item(
         )
     }
 
+    /** Sent as intent (no base version), so it never conflicts with someone editing the text fields. */
+    fun addImage(image: ItemImage, now: Instant): Item {
+        requireValid(images.size < MAX_IMAGES, SpaceError.TOO_MANY_IMAGES, "number of images")
+        return copy(images = images + image, version = version + 1, updatedBy = image.createdBy, updatedAt = now)
+    }
+
+    /** Removing an image that is already gone changes nothing, like every delete (doc/sync.md). */
+    fun removeImage(imageId: ImageId, by: UserId, now: Instant): Item {
+        if (images.none { it.id == imageId }) return this
+        return copy(images = images.filterNot { it.id == imageId }, version = version + 1, updatedBy = by, updatedAt = now)
+    }
+
+    fun imageIds(): List<ImageId> = images.map { it.id }
+
     companion object {
+        const val MAX_IMAGES = 20
+
         fun create(id: ItemId, fields: ItemFields, by: UserId, now: Instant): Item {
             val valid = fields.normalized()
             return Item(
