@@ -33,7 +33,7 @@ dependencies {
 }
 
 group = "com.tfassbender.bucketlist"
-version = "0.1.0"
+version = "1.0.0"
 
 // Quarkus needs CDI beans, REST resources and test classes to be non-final.
 allOpen {
