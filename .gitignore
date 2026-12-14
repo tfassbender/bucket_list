@@ -28,6 +28,8 @@ frontend/dist/
 
 # Runtime data (users, spaces)
 data/
+# …but not the Android app's `data` source packages
+!android/app/src/**/data/
 
 # Playwright
 playwright_screenshots/

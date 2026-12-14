@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts only the Android app needs (English). German: values/strings_app.xml. -->
+<resources>
+    <string name="app_invite_join">Join with an invite link</string>
+    <string name="app_invite_joinTitle">Enter invite link</string>
+    <string name="app_invite_joinHint">Paste the link you received in a messenger.</string>
+    <string name="app_invite_joinField">Link or code</string>
+    <string name="app_invite_joinSubmit">Continue</string>
+    <string name="app_invite_joinInvalid">That is not a valid invite link.</string>
+    <string name="app_images_takePhoto">Take a photo</string>
+    <string name="app_images_pickPhotos">Choose from gallery</string>
+    <string name="app_item_clearDate">Remove date</string>
+    <string name="app_ok">OK</string>
+    <string name="app_sortable_moveUp">Move up</string>
+    <string name="app_sortable_moveDown">Move down</string>
+    <string name="app_and">and</string>
+</resources>

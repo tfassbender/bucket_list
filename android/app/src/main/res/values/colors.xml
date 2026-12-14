@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FF013CA8</color>
+    <!-- Window background before Compose draws (dark theme bg, light theme in values-notnight). -->
+    <color name="window_background">#FF0F1020</color>
+</resources>
