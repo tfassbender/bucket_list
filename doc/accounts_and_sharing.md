@@ -61,7 +61,8 @@ with a hexagonal layout. Take the code over and adapt it (package names, config 
   - it also works for other groups later (family, friends' trip).
 - **Invitations by code or link**: the owner generates a single-use invite token that expires (only its
   hash is stored, like the auth tokens) and sends it over any messenger. The invitee opens the link
-  while logged in and joins. No email sending is needed, so it works in dev mode too. Inviting by email
+  while logged in and joins. In the Android app the invitee pastes the link (or just the token) into
+  "Mit Einladungslink beitreten" in the space switcher; the app has no App Links. No email sending is needed, so it works in dev mode too. Inviting by email
   can come later.
 - Every list and item records **`createdBy` / `updatedBy` / timestamps**, so each person can see who
   added or changed what. A small "recent activity" view per space is a possible follow-up.

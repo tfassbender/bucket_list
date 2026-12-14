@@ -4,7 +4,7 @@ A small web app for keeping bucket lists and working on them together, for examp
 Lists live in **spaces**: everyone has a private personal space and can invite others into a shared
 space, where all members see and edit the same lists. It works on desktop and is optimized for mobile.
 
-> **Status:** milestone 1 (web app) done; next is milestone 2 (Android app). The decisions are documented in [`doc/`](doc/).
+> **Status:** milestone 1 (web app) done; milestone 2 (Android app in [`android/`](android/)) implemented. The decisions are documented in [`doc/`](doc/).
 
 ## Development
 
@@ -14,6 +14,13 @@ cd frontend && npm run dev         # SPA on http://localhost:5175
 ./gradlew :backend:test            # backend tests
 cd frontend && npm test            # frontend tests
 ./gradlew :e2e:e2eTest             # e2e tests (both servers running)
+```
+
+Android app (a separate Gradle build, see [android/README.md](android/README.md)):
+
+```
+cd android && ./gradlew installDebug       # debug app on the emulator, talks to the local backend
+cd android && ./gradlew testDebugUnitTest  # unit tests (+ integration test if the backend runs)
 ```
 
 ## Production configuration
@@ -41,11 +48,11 @@ them as environment variables / `-D` system properties.
 
 - **Backend:** Quarkus + Kotlin, Gradle (Kotlin DSL)
 - **Frontend:** React + TypeScript + Vite, React Router, plain CSS
-- **Android app** (next milestone): native Kotlin app in `android/`, using the same REST API
+- **Android app:** native Kotlin app (Jetpack Compose) in `android/`, using the same REST API
 - **Storage:** JSON files and image files, no database
 - **Auth:** email + password, JWT
 - **i18n:** German (default) and English
-- **Tests:** JUnit 5, RestAssured, ArchUnit, Vitest, Playwright
+- **Tests:** JUnit 5, RestAssured, ArchUnit, Vitest, Playwright; JUnit 4 + MockWebServer for the Android app
 
 ## Documentation
 
@@ -53,7 +60,8 @@ them as environment variables / `-D` system properties.
 - [doc/accounts_and_sharing.md](doc/accounts_and_sharing.md): accounts and sharing
 - [doc/sync.md](doc/sync.md): refreshing data and avoiding lost updates
 - [doc/api.md](doc/api.md): REST API
-- [doc/milestones.md](doc/milestones.md): milestones and the scope of milestone 1
+- [doc/milestones.md](doc/milestones.md): milestones and their scope
+- [android/README.md](android/README.md): building, testing and releasing the Android app
 - [doc/design.md](doc/design.md): domain model, screens, API sketch
 - [doc/ideas.md](doc/ideas.md): feature ideas
 - [mockup/](mockup/): HTML/CSS mockups

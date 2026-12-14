@@ -5,7 +5,7 @@ Status of each decision: **Decided**, **Proposed** or **Open** (see [tech_stack.
 | Milestone | Content | Status |
 |---|---|---|
 | 1 | Web app: backend + SPA | **Done** (2026-12-11; scope below) |
-| 2 | Android app, using the same REST API (see [tech_stack.md](tech_stack.md#android-app-decided-stack-proposed)) | Decided |
+| 2 | Android app, using the same REST API (see [tech_stack.md](tech_stack.md#android-app-decided)) | **Implemented** (2026-12-14; scope below), owner test on a real device pending |
 | later | The items under "Not in milestone 1" | Open |
 
 ## Milestone 1: web app (Done)
@@ -59,3 +59,21 @@ Completed on 2026-12-11. The production test happens after the first deployment.
 - Comments, random pick, cost/priority, map view and the other ideas in [ideas.md](ideas.md).
 
 Hosting, domain and the SMTP provider are handled by the owner outside this repo.
+
+## Milestone 2: Android app (Implemented)
+
+Implemented on 2026-12-14 in `android/` ([android/README.md](../android/README.md)). The owner's test on a real
+device and the first release are still open.
+
+- **The same features as milestone 1**, with the same pages, texts (generated from the web translations), colors,
+  dark/light theme and German/English: login, registration (with the email verification notice), forgot password,
+  account (display name, language, theme, password, log out, log out on all devices), home with the space switcher,
+  progress and list reordering, list page (check off, edit mode with quick add, drag-and-drop, delete, tag filter,
+  done section, list details, move, delete), item page (details, autosave, check off, tags, target date, link,
+  location, photos with lightbox), space settings (rename, members, invite link, leave) and the invite page.
+- **Sync** as in the web app: refetch on page enter, app resume and network return; autosave with version numbers,
+  automatic merge and the conflict dialog; changed-meanwhile banner; pending saves sent when the app goes to the
+  background.
+- **App-specific:** joining by pasting an invite link or token, sharing links through the share sheet, camera or
+  photo picker for photos, Tink-encrypted token in DataStore, release signing from a gitignored `android/signing/`.
+- Not in milestone 2: the items under "Not in milestone 1", App Links for invite and email links, push notifications.

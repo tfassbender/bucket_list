@@ -8,8 +8,8 @@ A small web app for maintaining bucket lists, built so that the owner and their 
 others later) can work on lists together. Accounts are isolated by default; content is only visible to
 members of the **space** it belongs to (see `doc/accounts_and_sharing.md`).
 
-**Status: milestone 1 (web app) done** (2026-12-11). Next is milestone 2, the Android app, starting with
-confirming its proposed stack in `doc/tech_stack.md`. The REST contract is `doc/api.md`.
+**Status: milestone 1 (web app) done** (2026-12-11). **Milestone 2 (Android app, `android/`) implemented**
+(2026-12-14); first release `android-v1.0.0` (2026-12-14); the owner's test on a real device is open. The REST contract is `doc/api.md`.
 
 ## Documentation (`doc/`)
 
@@ -63,14 +63,19 @@ first, then update the doc.
 - **Repo layout:** one Gradle project with the modules `backend` / `frontend` / `e2e`. The Android app
   goes into `android/` as a **separate Gradle build** in the same repo (not a module of the root build,
   not a git submodule), so the Quarkus-pinned Kotlin version and the Android toolchain stay independent.
-- **Android app:** native Kotlin app, a second client of the same REST API and login. Token in
-  DataStore, encrypted with an Android Keystore key (Tink). de/en via string resources. Built in
-  **milestone 2** (milestone 1 is done).
+- **Android app:** native Kotlin app, a second client of the same REST API and login, behaving like the web
+  app. Compose + Material 3, hand-rolled back stack, Retrofit + kotlinx.serialization with hand-written DTOs,
+  manual DI, Coil, JUnit 4 + MockWebServer (same stack as `../../android_studio_workspace/shopping_list_android`).
+  Token in DataStore, encrypted with Tink (Keystore master key). de/en via string resources **generated from the
+  web translations** (`android/scripts/sync_strings.py`; never edit `values*/strings.xml` or `ErrorStrings.kt` by
+  hand). Icons from `android/scripts/sync_icons.py`. Invites: share the link, join by pasting it; no App Links.
+  Details: `android/README.md`.
 - **Backend structure:** packages by feature (`auth`, `space`, `image`, plus `storage` and `rest`),
   loosely hexagonal. Each feature's `model` subpackage is pure Kotlin (no Quarkus, Jakarta, Jackson or
   file I/O); only `rest` knows HTTP. A small ArchUnit `ArchitectureTest` enforces this (rules in
   `doc/tech_stack.md`). Don't add interfaces/ports unless there's a second implementation.
-- **Testing:** JUnit 5 + RestAssured + ArchUnit (backend), Vitest (frontend), Playwright Java (e2e).
+- **Testing:** JUnit 5 + RestAssured + ArchUnit (backend), Vitest (frontend), Playwright Java (e2e),
+  JUnit 4 + MockWebServer + an integration test against the local backend (Android).
 - **Milestones:** 1 = web app (backend + SPA), 2 = Android app. The scope of milestone 1 is in
   `doc/milestones.md`; don't implement anything listed there under "Not in milestone 1" (e.g. PWA, recent activity).
 - **Leaving / deleting:** an owner leaving a shared space transfers ownership; the last member leaving
@@ -93,6 +98,8 @@ Next to this repo in `D:\intelliJ_workspace\` are related projects. Never modify
   (`visibilitychange`/`pageshow` reload, flushing pending saves when the tab is hidden, not overwriting
   unsaved edits).
 - `../capture_royale`, `../avalon`: older siblings (Java backend, React frontend).
+- **`D:\android_studio_workspace\shopping_list_android`** (and `homeautomation` next to it): the Android
+  reference for the app's setup (versions, back stack, sortable column, API client, release signing).
 
 ## Build, run & test commands
 
@@ -106,12 +113,19 @@ Next to this repo in `D:\intelliJ_workspace\` are related projects. Never modify
 | E2E tests (both dev servers running) | `./gradlew :e2e:e2eTest` (once: `./gradlew :e2e:installBrowsers`) |
 | Start both dev servers in new windows | `./gradlew :e2e:startE2eServers` |
 | Production build incl. SPA (`backend/build/quarkus-app/`) | `./gradlew :backend:quarkusBuild` |
+| Android: build / install debug app (emulator → `10.0.2.2:4724`) | `cd android && ./gradlew assembleDebug` / `installDebug` |
+| Android: unit + integration tests (integration needs the backend) | `cd android && ./gradlew testDebugUnitTest` |
+| Android: regenerate texts / icons from the web app | `python android/scripts/sync_strings.py` / `sync_icons.py` |
 
 Dev data lives in `backend/data/` (gitignored); test data in `backend/build/test-data/`.
 
 ## Working conventions
 
 - Solo project; the main branch is `main`.
+- New user-facing text goes into the web's `de.json`/`en.json` first, then `sync_strings.py` for the app; app-only
+  texts go into `android/app/src/main/res/values*/strings_app.xml` (both languages).
+- A behavior change normally touches both clients: keep the ported logic in `android/…/sync/` and `domain/` in
+  step with `frontend/src/sync/` and `lib/` (their tests mirror each other).
 - The backend sends language-neutral data: error **codes**, never texts. The frontend translates them.
 - Models, services and repositories are tested as plain JUnit 5 (no `@QuarkusTest`); use `@QuarkusTest` +
   RestAssured only for the REST layer.

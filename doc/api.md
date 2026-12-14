@@ -1,6 +1,6 @@
 # REST API (milestone 1)
 
-The contract between the backend and its clients (web SPA, later the Android app). All endpoints are
+The contract between the backend and its clients (the web SPA and the Android app). All endpoints are
 under `/api`, send and receive JSON, and, except where marked *public*, need
 `Authorization: Bearer <jwt>`.
 

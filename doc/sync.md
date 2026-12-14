@@ -89,6 +89,11 @@ The Android app (milestone 2) follows the same rules as the web app; only the tr
 - **Unsaved input** in edit screens is never overwritten by a refetch.
 - **Version numbers, 409 handling and intent operations** are exactly as described above; the API is the same.
 
+In the code: `ui/common/Effects.kt` (`RefreshOnResume`, `FlushWhenLeaving`), `sync/AutoSavedDraft.kt` (the port of
+`useDraft` + `useVersionedSave` + `useAutoSavedDraft`) and `sync/Sync.kt` (three-way merge and the changed-meanwhile
+diff, mirroring `merge.ts` and `changes.ts`). Pending saves finish in an app-wide scope, so they also complete
+when the page that started them is gone.
+
 ## Changed-meanwhile banner (Decided)
 
 When a refetch brings in changes **by someone else** to the list or item that is open, a banner names
